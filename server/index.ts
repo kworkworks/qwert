@@ -3,6 +3,7 @@ import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { initializeDatabase } from "./db";
 import { MigrationService } from "./migration-service";
+import { config } from './config';
 import * as fs from 'fs';
 import * as path from 'path';
 
