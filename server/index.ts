@@ -62,7 +62,7 @@ app.use((req, res, next) => {
 
 (async () => {
   
-  if (process.env.USE_DATABASE === 'true') {
+  if (process.env.USE_DATABASE === 'true' || config.USE_DATABASE) {
     try {
       log("Инициализация базы данных PostgreSQL...");
       await initializeDatabase();
