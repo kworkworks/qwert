@@ -18,13 +18,17 @@ router.get("/", async (req, res) => {
 router.get("/:id", async (req, res) => {
   try {
     const { id } = req.params;
-    const userId = parseInt(id, 10);
-
-    if (isNaN(userId)) {
-      return res.status(400).json({ error: "Invalid user ID" });
+    
+    // Try to find by public_id first
+    let user = await storage.getUserByPublicId(id);
+    
+    // If not found, try as numeric ID
+    if (!user) {
+      const userId = parseInt(id, 10);
+      if (!isNaN(userId)) {
+        user = await storage.getUserById(userId);
+      }
     }
-
-    const user = await storage.getUserById(userId);
 
     if (!user) {
       return res.status(404).json({ error: "User not found" });
