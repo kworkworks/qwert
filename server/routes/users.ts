@@ -1,5 +1,5 @@
 import express from "express";
-import { storage } from "../storage";
+import { storage } from "../database-storage";
 import { insertUserSchema } from "@shared/schema";
 import { z } from "zod";
 

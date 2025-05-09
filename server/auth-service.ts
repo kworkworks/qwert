@@ -39,7 +39,7 @@ export class AuthService {
    * @param publicId Публичный ID пользователя
    * @returns Refresh токен
    */
-  static generateRefreshToken(userId: number, publicId: string): string {
+  static generateRefreshToken(userId: number, publicId: string) {
     return jwt.sign(
       { 
         userId, 
