@@ -91,11 +91,11 @@ export class AuthService {
     try {
       // Аутентифицируем пользователя
       const userData = await UserService.authenticateUser(usernameOrEmail, password);
-      
+
       if (!userData) {
         return null;
       }
-      
+
       // Получаем дополнительные данные о пользователе
       const user = await db.query.users.findFirst({
         where: (users, { eq }) => eq(users.id, userData.id),
@@ -111,19 +111,19 @@ export class AuthService {
           activeTournamentId: true
         }
       });
-      
+
       if (!user) {
         return null;
       }
-      
+
       // Определяем текущий тип аккаунта и статус участия в турнире
       const currentAccountType = user.activeTournamentId ? 'tournament' : 'real';
       const isInTournament = !!user.activeTournamentId;
-      
+
       // Генерируем токены
       const accessToken = this.generateToken(user.id, user.publicId);
       const refreshToken = this.generateRefreshToken(user.id, user.publicId);
-      
+
       // Возвращаем результат
       return {
         accessToken,
@@ -164,11 +164,11 @@ export class AuthService {
     try {
       // Проверяем refresh токен
       const decoded = this.verifyToken(refreshToken);
-      
+
       if (!decoded || decoded.type !== 'refresh') {
         return null;
       }
-      
+
       // Проверяем существование пользователя
       const user = await db.query.users.findFirst({
         where: (users, { eq }) => eq(users.id, decoded.userId),
@@ -178,15 +178,15 @@ export class AuthService {
           username: true
         }
       });
-      
+
       if (!user) {
         return null;
       }
-      
+
       // Генерируем новые токены
       const newAccessToken = this.generateToken(user.id, user.publicId);
       const newRefreshToken = this.generateRefreshToken(user.id, user.publicId);
-      
+
       return {
         accessToken: newAccessToken,
         refreshToken: newRefreshToken,
@@ -215,15 +215,15 @@ export class AuthService {
           };
           return next();
         }
-        
+
         // Получаем токен из заголовка Authorization
         const authHeader = req.headers.authorization;
         console.log('AUTH HEADER:', authHeader);
-        
+
         // Пробуем получить токен из cookies как запасной вариант
         const cookieToken = req.cookies?.accessToken;
         console.log('COOKIE TOKEN:', cookieToken);
-        
+
         // Добавляем поддержку запросов без авторизации для тестовых пользователей
         // ТОЛЬКО ДЛЯ ОТЛАДКИ - ЭТО ВРЕМЕННОЕ РЕШЕНИЕ
         if (req.headers['x-debug-user-id'] === '3') {
@@ -234,7 +234,7 @@ export class AuthService {
           };
           return next();
         }
-        
+
         // Стандартная авторизация по Bearer токену
         if (!authHeader || !authHeader.startsWith('Bearer ')) {
           // Проверяем cookie как запасной вариант
@@ -242,41 +242,41 @@ export class AuthService {
             console.log('AUTH ERROR: No Bearer token or cookie token found');
             return res.status(401).json({ error: 'Unauthorized' });
           }
-          
+
           // Используем cookie token
           const decoded = this.verifyToken(cookieToken);
           if (!decoded) {
             console.log('AUTH ERROR: Invalid cookie token');
             return res.status(401).json({ error: 'Invalid token' });
           }
-          
+
           req.user = {
             id: decoded.userId,
             publicId: decoded.publicId
           };
-          
+
           console.log('AUTH SUCCESS (cookie): User', req.user.id, 'PublicID', req.user.publicId);
           return next();
         }
-        
+
         const token = authHeader.split(' ')[1];
         console.log('TOKEN:', token ? token.substring(0, 15) + '...' : 'null');
-        
+
         // Верифицируем токен
         const decoded = this.verifyToken(token);
         console.log('DECODED TOKEN:', decoded);
-        
+
         if (!decoded || decoded.type !== 'access') {
           console.log('AUTH ERROR: Invalid token or wrong token type');
           return res.status(401).json({ error: 'Invalid token' });
         }
-        
+
         // Добавляем информацию о пользователе в объект запроса
         req.user = {
           id: decoded.userId,
           publicId: decoded.publicId
         };
-        
+
         console.log('AUTH SUCCESS (bearer): User', req.user.id, 'PublicID', req.user.publicId);
         next();
       } catch (error) {

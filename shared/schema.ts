@@ -57,7 +57,7 @@ export const REFERRAL_USER_TYPES = {
 
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
-  public_id: text("public_id").unique(), // Уникальный ID пользователя для реферальной программы и социальной торговли
+  public_id: text("public_id").unique().$type<string>(), // Уникальный числовой ID пользователя (10 цифр)
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
   email: text("email"), // Email пользователя
