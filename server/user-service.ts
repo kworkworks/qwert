@@ -50,10 +50,14 @@ export class UserService {
    * @returns Уникальный 8-значный ID
    */
   private static async generateUniquePublicId(): Promise<string> {
-    // Генерируем 8-значный ID
+    // Генерируем 8-значный буквенно-цифровой ID
     const generateId = () => {
-      // Генерируем число от 10000000 до 99999999 (8 цифр)
-      return Math.floor(10000000 + Math.random() * 90000000).toString();
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let result = '';
+      for (let i = 0; i < 8; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return result;
     };
     
     let publicId = '';
