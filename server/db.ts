@@ -12,6 +12,15 @@ if (!process.env.DATABASE_URL) {
 export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 export const db = drizzle(pool, { schema });
 
+export const sqlRaw = async (query: string, params?: any[]) => {
+  try {
+    return await pool.query(query, params);
+  } catch (error) {
+    console.error('SQL Raw Error:', error);
+    throw error;
+  }
+};
+
 export async function initializeDatabase() {
   try {
     console.log('Checking database connection...');
