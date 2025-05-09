@@ -1,0 +1,41 @@
+> rest-express@1.0.0 dev
+> tsx server/index.ts
+
+4:09:45 PM [express] Переменные окружения загружены из .env файла
+4:09:45 PM [express] Инициализация базы данных PostgreSQL...
+Checking if database needs initialization...
+Database already initialized, skipping initialization.
+4:09:46 PM [express] База данных успешно инициализирована
+Запуск всех миграций данных
+Таблица transactions создана или уже существует
+Начинаем миграцию данных из nowpayments_transactions в transactions
+Найдено 0 транзакций в таблице nowpayments_transactions
+Нет данных для миграции в таблице nowpayments_transactions
+Все миграции выполнены успешно
+Инициализированы автоматические процессы для базы данных
+4:09:47 PM [express] serving on port 5000
+Browserslist: browsers data (caniuse-lite) is 7 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+4:10:15 PM [express] GET /api/assets 304 in 1670ms :: [{"id":1,"name":"Euro/US Dollar","symbol":"EUR…
+4:10:17 PM [express] GET /api/assets 304 in 225ms :: [{"id":1,"name":"Euro/US Dollar","symbol":"EUR/…
+4:10:34 PM [express] POST /api/login 401 in 1ms :: {"error":"Invalid credentials"}
+Получен запрос на регистрацию: {
+  email: 'pandatradeekaterinburg@gmail.com',
+  password: 'pandatradeekateri'
+}
+Регистрация пользователя: {
+  username: 'pandatradeekaterinburg',
+  email: 'pandatradeekaterinburg@gmail.com'
+}
+4:10:41 PM [express] POST /api/register 201 in 4ms :: {"id":2,"public_id":"4CWX2U3Z","username":"pan…
+Запрос на получение данных пользователя по ID: 2
+4:10:55 PM [express] GET /api/assets 304 in 1612ms :: [{"id":1,"name":"Euro/US Dollar","symbol":"EUR…
+Пользователь не найден в базе данных: 2
+4:10:56 PM [express] GET /api/v2/users/2 404 in 1597ms :: {"error":"User not found"}
+Запрос на получение данных пользователя по ID: 2
+Пользователь не найден в базе данных: 2
+4:10:56 PM [express] GET /api/v2/users/2 404 in 229ms :: {"error":"User not found"}
+Запрос на получение данных пользователя по ID: 2
+Пользователь не найден в базе данных: 2
+4:10:58 PM [express] GET /api/v2/users/2 404 in 227ms :: {"error":"User not found"}
