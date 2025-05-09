@@ -8,7 +8,7 @@ const DATABASE_URL = process.env.DATABASE_URL || config.DATABASE_URL;
 
 export const pool = new Pool({ 
   connectionString: DATABASE_URL,
-  ssl: false
+  ssl: true
 });
 
 export const db = drizzle(pool, { schema });
