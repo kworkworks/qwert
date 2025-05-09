@@ -1,0 +1,47 @@
+queryClient.ts:26 
+            
+            
+           GET https://c007dc90-df3b-40b2-b352-71e5d9a5ace7-00-3hkasw1xmips1.pike.replit.dev/api/v2/users/2 404 (Not Found)
+apiRequest @ queryClient.ts:26
+refreshUserData @ auth-store.ts:293
+(anonymous) @ auth-store.ts:83
+setTimeout
+init @ auth-store.ts:81
+(anonymous) @ auth-store.ts:400Understand this error
+auth-store.ts:294 Получен ответ: 404 Not Found
+auth-store.ts:327 Не удалось получить данные пользователя с сервера: {"error":"User not found"}
+refreshUserData @ auth-store.ts:327
+await in refreshUserData
+(anonymous) @ auth-store.ts:83
+setTimeout
+init @ auth-store.ts:81
+(anonymous) @ auth-store.ts:400Understand this error
+trade-store.ts:1017 Создана новая свеча для таймфрейма 5m (300 сек)
+queryClient.ts:26 
+            
+            
+           GET https://c007dc90-df3b-40b2-b352-71e5d9a5ace7-00-3hkasw1xmips1.pike.replit.dev/api/v2/users/2 404 (Not Found)
+apiRequest @ queryClient.ts:26
+refreshUserData @ auth-store.ts:293
+(anonymous) @ auth-store.ts:83
+setTimeout
+init @ auth-store.ts:81
+(anonymous) @ App.tsx:47
+commitHookEffectListMount @ chunk-RPCDYKBN.js?v=2c44497f:16915
+commitPassiveMountOnFiber @ chunk-RPCDYKBN.js?v=2c44497f:18156
+commitPassiveMountEffects_complete @ chunk-RPCDYKBN.js?v=2c44497f:18129
+commitPassiveMountEffects_begin @ chunk-RPCDYKBN.js?v=2c44497f:18119
+commitPassiveMountEffects @ chunk-RPCDYKBN.js?v=2c44497f:18109
+flushPassiveEffectsImpl @ chunk-RPCDYKBN.js?v=2c44497f:19490
+flushPassiveEffects @ chunk-RPCDYKBN.js?v=2c44497f:19447
+performSyncWorkOnRoot @ chunk-RPCDYKBN.js?v=2c44497f:18868
+flushSyncCallbacks @ chunk-RPCDYKBN.js?v=2c44497f:9119
+commitRootImpl @ chunk-RPCDYKBN.js?v=2c44497f:19432
+commitRoot @ chunk-RPCDYKBN.js?v=2c44497f:19277
+finishConcurrentRender @ chunk-RPCDYKBN.js?v=2c44497f:18805
+performConcurrentWorkOnRoot @ chunk-RPCDYKBN.js?v=2c44497f:18718
+workLoop @ chunk-RPCDYKBN.js?v=2c44497f:197
+flushWork @ chunk-RPCDYKBN.js?v=2c44497f:176
+performWorkUntilDeadline @ chunk-RPCDYKBN.js?v=2c44497f:384Understand this error
+auth-store.ts:294 Получен ответ: 404 Not Found
+auth-store.ts:327 Не удалось получить данные пользователя с сервера: {"error":"User not found"}
