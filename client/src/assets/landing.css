@@ -1,0 +1,455 @@
+/* Шрифты и основные стили */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary-color: #36DE9A;
+  --primary-hover: #2ec985;
+  --primary-glow: rgba(54, 222, 154, 0.2);
+  --primary-light: rgba(54, 222, 154, 0.1);
+  --secondary-color: #4A72FF;
+  --secondary-glow: rgba(74, 114, 255, 0.2);
+  --dark-bg: #080F20;
+  --darker-bg: #070D1B;
+  --card-bg: rgba(15, 18, 20, 0.4);
+  --card-border: #1F2628;
+  --text-white: #ffffff;
+  --text-light: #cccccc;
+  --text-gray: #8A9199;
+}
+
+body {
+  overflow-y: auto;
+}
+
+.landing-page {
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(135deg, #080F20 0%, #070D1B 100%);
+  color: var(--text-white);
+}
+
+.landing-page h1, .landing-page h2, .landing-page h3, 
+.landing-page h4, .landing-page h5, .landing-page h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+.hero-heading {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #ffffff 0%, #9DEFD5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 30px rgba(54, 222, 154, 0.2);
+}
+
+.highlight {
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  position: relative;
+  display: inline-block;
+  text-shadow: 0 0 20px rgba(54, 222, 154, 0.3);
+}
+
+.highlight::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.highlight:hover::after {
+  transform: scaleX(1);
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulse {
+  0% { 
+    box-shadow: 0 0 0 0 rgba(54, 222, 154, 0.4);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 15px 3px rgba(54, 222, 154, 0.5);
+    transform: scale(1.02);
+  }
+  100% { 
+    box-shadow: 0 0 0 0 rgba(54, 222, 154, 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-slow {
+  0% { 
+    transform: scale(1) translateY(0);
+  }
+  50% { 
+    transform: scale(1.03) translateY(-3px);
+  }
+  100% { 
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulse-slower {
+  0% { 
+    transform: scale(1) translateY(0);
+  }
+  50% { 
+    transform: scale(1.02) translateY(-5px);
+  }
+  100% { 
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes gradientBackground {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shine {
+  0% { background-position: -100% 0; }
+  100% { background-position: 300% 0; }
+}
+
+/* Классы для анимаций */
+.animate-fadeIn {
+  animation: fadeIn 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  opacity: 0;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  opacity: 0;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  opacity: 0;
+}
+
+.animate-scaleUp {
+  animation: scaleUp 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  opacity: 0;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse {
+  animation: pulse 3s infinite;
+}
+
+.animate-gradient {
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--primary-color));
+  background-size: 300% 100%;
+  animation: gradientBackground 15s ease infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 5s ease-in-out infinite;
+}
+
+.animate-pulse-slower {
+  animation: pulse-slower 7s ease-in-out infinite;
+}
+
+.shadow-glow {
+  box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.3);
+}
+
+/* Задержки для последовательной анимации */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+.delay-850 { animation-delay: 0.85s; }
+.delay-900 { animation-delay: 0.9s; }
+.delay-950 { animation-delay: 0.95s; }
+.delay-1000 { animation-delay: 1s; }
+
+/* 3D эффекты и перспектива */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: all 0.5s ease;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(54, 222, 154, 0.15);
+  backdrop-filter: blur(5px);
+}
+
+.card-3d:hover {
+  transform: translateY(-10px) rotateX(3deg) rotateY(3deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(54, 222, 154, 0.25);
+}
+
+.perspective-container {
+  perspective: 1500px;
+}
+
+/* Блестящие кнопки */
+.btn-glow {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(54, 222, 154, 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(54, 222, 154, 0.35);
+}
+
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.2), 
+    transparent
+  );
+  transition: all 0.3s ease;
+  z-index: -1;
+}
+
+.btn-glow:hover::before {
+  animation: shine 1.5s infinite linear;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+/* Стили для "парящих" элементов */
+.floating-element {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(5px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.floating-element:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(54, 222, 154, 0.15);
+}
+
+.floating-element::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(54, 222, 154, 0.3), 
+    transparent
+  );
+}
+
+.step-circle {
+  position: relative;
+  z-index: 5;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3), 0 0 10px rgba(54, 222, 154, 0.5);
+}
+
+.step-circle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(54, 222, 154, 0.7);
+}
+
+/* Стилизованный скроллбар */
+.landing-page {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-color) #13181A;
+}
+
+.landing-page::-webkit-scrollbar {
+  width: 6px;
+}
+
+.landing-page::-webkit-scrollbar-track {
+  background: rgba(19, 24, 26, 0.7);
+  backdrop-filter: blur(5px);
+}
+
+.landing-page::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+  border-radius: 10px;
+}
+
+.landing-page::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--primary-hover), var(--secondary-color));
+}
+
+/* Стили для декоративных элементов */
+.circle-decoration {
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle, 
+    rgba(54, 222, 154, 0.15) 0%, 
+    rgba(93, 135, 255, 0.08) 40%, 
+    transparent 70%
+  );
+  position: absolute;
+  z-index: 0;
+  opacity: 0.8;
+  mix-blend-mode: screen;
+}
+
+.blur-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.5;
+  z-index: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(54, 222, 154, 0.3) 0%,
+    rgba(74, 114, 255, 0.2) 50%,
+    transparent 70%
+  );
+  animation: pulse 8s infinite alternate;
+}
+
+.grid-background {
+  background-image: 
+    linear-gradient(rgba(54, 222, 154, 0.05) 1px, transparent 1px), 
+    linear-gradient(90deg, rgba(54, 222, 154, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  opacity: 0.6;
+}
+
+/* Дополнительные декоративные элементы */
+.glow-dot {
+  width: 4px;
+  height: 4px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  position: absolute;
+  box-shadow: 0 0 10px 2px var(--primary-glow);
+  opacity: 0.6;
+  animation: pulse 3s infinite alternate;
+}
+
+.dotted-line {
+  position: absolute;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--primary-color),
+    var(--primary-color) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+  opacity: 0.2;
+}
+
+.glass-card {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(15, 18, 20, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  background: rgba(15, 18, 20, 0.4);
+  border: 1px solid rgba(54, 222, 154, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Эффект мерцания */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::before {
+  content: '';
+  position: absolute;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  width: 50%;
+  height: 100%;
+  top: 0;
+  left: -100%;
+  animation: shimmer 3s infinite;
+  transform: skewX(-20deg);
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}

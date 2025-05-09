@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Градиентный фон -->
+  <linearGradient id="gradBackground" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#051F2C" />
+    <stop offset="100%" stop-color="#0A3247" />
+  </linearGradient>
+  
+  <!-- Градиент для свечи -->
+  <linearGradient id="candleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#36DE9A" />
+    <stop offset="100%" stop-color="#24A875" />
+  </linearGradient>
+  
+  <!-- Градиент для графика -->
+  <linearGradient id="chartGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#36DE9A" />
+    <stop offset="100%" stop-color="#5D87FF" />
+  </linearGradient>
+  
+  <!-- Фон -->
+  <rect width="512" height="512" rx="128" fill="url(#gradBackground)" />
+  
+  <!-- Графический элемент (График и Свеча) -->
+  <g transform="translate(128, 128) scale(1)">
+    <!-- Линия графика -->
+    <path d="M0,128 C60,140 90,80 130,110 C170,140 190,90 220,60 C250,30 256,70 256,70" 
+          stroke="url(#chartGradient)" stroke-width="8" fill="none" stroke-linecap="round" />
+    
+    <!-- Свеча вверх -->
+    <rect x="180" y="100" width="30" height="70" rx="4" fill="url(#candleGradient)" />
+    <line x1="195" y1="80" x2="195" y2="100" stroke="#36DE9A" stroke-width="4" stroke-linecap="round" />
+    <line x1="195" y1="170" x2="195" y2="190" stroke="#36DE9A" stroke-width="4" stroke-linecap="round" />
+    
+    <!-- Свеча вниз -->
+    <rect x="80" y="120" width="30" height="60" rx="4" fill="#FF5C5C" opacity="0.8" />
+    <line x1="95" y1="100" x2="95" y2="120" stroke="#FF5C5C" stroke-width="4" stroke-linecap="round" />
+    <line x1="95" y1="180" x2="95" y2="200" stroke="#FF5C5C" stroke-width="4" stroke-linecap="round" />
+  </g>
+  
+  <!-- Блики -->
+  <circle cx="160" cy="140" r="8" fill="white" opacity="0.4" />
+  <circle cx="380" cy="180" r="5" fill="white" opacity="0.3" />
+  <circle cx="420" cy="150" r="3" fill="white" opacity="0.2" />
+</svg>

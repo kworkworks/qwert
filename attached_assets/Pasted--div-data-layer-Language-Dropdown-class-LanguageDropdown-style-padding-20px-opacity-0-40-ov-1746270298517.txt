@@ -1,0 +1,94 @@
+<div data-layer="Language-Dropdown" class="LanguageDropdown" style="padding: 20px; opacity: 0.40; overflow: hidden; border-radius: 5px; border: 1px #9747FF solid; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: inline-flex">
+  <div data-layer="State=Default, Mode=Default" class="StateDefaultModeDefault" style="width: 240px; height: 34px; padding-left: 12px; padding-right: 12px; padding-top: 9px; padding-bottom: 9px; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 10px; display: inline-flex">
+    <div data-svg-wrapper data-layer="flags" data-property-1="ru" class="Flags" style="position: relative">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g clip-path="url(#clip0_839_34280)">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M1 1H17V17H1V1Z" fill="white"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M1 6.33435H17V17H1V6.33435Z" fill="#0039A6"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M1 11.6656H17V17H1V11.6656Z" fill="#D52B1E"/>
+      </g>
+      <rect x="0.5" y="0.5" width="17" height="17" rx="8.5" stroke="var(--Neutral-60, #79969D)"/>
+      <defs>
+      <clipPath id="clip0_839_34280">
+      <rect x="1" y="1" width="16" height="16" rx="8" fill="white"/>
+      </clipPath>
+      </defs>
+      </svg>
+    </div>
+    <div data-layer="Value" class="Value" style="flex: 1 1 0; color: var(--Neutral-136, white); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Label</div>
+    <div data-svg-wrapper data-layer="Arrow Down" class="ArrowDown" style="position: relative">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 6L8 10L12 6" stroke="var(--Neutral-36, #4C5E63)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div data-layer="State=Hover, Mode=Default" class="StateHoverModeDefault" style="width: 240px; height: 34px; padding-left: 12px; padding-right: 12px; padding-top: 9px; padding-bottom: 9px; background: var(--Neutral-6, #13181A); overflow: hidden; border-radius: 8px; outline: 1px var(--Neutral-24, #354246) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 10px; display: inline-flex">
+    <div data-svg-wrapper data-layer="flags" data-property-1="ru" class="Flags" style="position: relative">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g clip-path="url(#clip0_839_34285)">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M1 1H17V17H1V1Z" fill="white"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M1 6.33435H17V17H1V6.33435Z" fill="#0039A6"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M1 11.6656H17V17H1V11.6656Z" fill="#D52B1E"/>
+      </g>
+      <rect x="0.5" y="0.5" width="17" height="17" rx="8.5" stroke="var(--Neutral-60, #79969D)"/>
+      <defs>
+      <clipPath id="clip0_839_34285">
+      <rect x="1" y="1" width="16" height="16" rx="8" fill="white"/>
+      </clipPath>
+      </defs>
+      </svg>
+    </div>
+    <div data-layer="Value" class="Value" style="flex: 1 1 0; color: var(--Neutral-136, white); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Label</div>
+    <div data-svg-wrapper data-layer="Arrow Down" class="ArrowDown" style="position: relative">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 6L8 10L12 6" stroke="var(--Neutral-36, #4C5E63)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div data-layer="State=Default, Mode=Active" class="StateDefaultModeActive" style="width: 240px; height: 34px; padding-left: 12px; padding-right: 12px; padding-top: 9px; padding-bottom: 9px; background: var(--Neutral-10, #1B2123); overflow: hidden; border-radius: 8px; outline: 1px var(--Primary-Blue-blue-neutral, #3168D5) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 10px; display: inline-flex">
+    <div data-svg-wrapper data-layer="flags" data-property-1="ru" class="Flags" style="position: relative">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g clip-path="url(#clip0_839_34290)">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M1 1H17V17H1V1Z" fill="white"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M1 6.33435H17V17H1V6.33435Z" fill="#0039A6"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M1 11.6656H17V17H1V11.6656Z" fill="#D52B1E"/>
+      </g>
+      <rect x="0.5" y="0.5" width="17" height="17" rx="8.5" stroke="var(--Neutral-60, #79969D)"/>
+      <defs>
+      <clipPath id="clip0_839_34290">
+      <rect x="1" y="1" width="16" height="16" rx="8" fill="white"/>
+      </clipPath>
+      </defs>
+      </svg>
+    </div>
+    <div data-layer="Value" class="Value" style="flex: 1 1 0; color: var(--Neutral-136, white); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Label</div>
+    <div data-svg-wrapper data-layer="Arrow Up" class="ArrowUp" style="position: relative">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 10L8 6L4 10" stroke="var(--Neutral-36, #4C5E63)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div data-layer="State=Hover, Mode=Active" class="StateHoverModeActive" style="width: 240px; height: 34px; padding-left: 12px; padding-right: 12px; padding-top: 9px; padding-bottom: 9px; background: var(--Neutral-6, #13181A); overflow: hidden; border-radius: 8px; outline: 1px var(--Neutral-24, #354246) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 10px; display: inline-flex">
+    <div data-svg-wrapper data-layer="flags" data-property-1="ru" class="Flags" style="position: relative">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g clip-path="url(#clip0_839_34295)">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M1 1H17V17H1V1Z" fill="white"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M1 6.33438H17V17H1V6.33438Z" fill="#0039A6"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M1 11.6656H17V17H1V11.6656Z" fill="#D52B1E"/>
+      </g>
+      <rect x="0.5" y="0.5" width="17" height="17" rx="8.5" stroke="var(--Neutral-60, #79969D)"/>
+      <defs>
+      <clipPath id="clip0_839_34295">
+      <rect x="1" y="1" width="16" height="16" rx="8" fill="white"/>
+      </clipPath>
+      </defs>
+      </svg>
+    </div>
+    <div data-layer="Value" class="Value" style="flex: 1 1 0; color: var(--Neutral-136, white); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Label</div>
+    <div data-svg-wrapper data-layer="Arrow Down" class="ArrowDown" style="position: relative">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 6L8 10L12 6" stroke="var(--Neutral-36, #4C5E63)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,492 @@
+                    <div className="absolute inset-[-20px] rounded-full border border-[#FFA500]/20 flex items-center justify-center animate-reverse-spin">
+                      <div className="absolute top-[0%] transform -translate-y-1/2 flex flex-col items-center">
+                        <div className="w-3 h-3 bg-[#FFA500] rounded-full mb-1 shadow-glow-orange"></div>
+                        <div className="px-2 py-1 bg-[#0C1016] bg-opacity-80 backdrop-blur-sm rounded-md border border-[#1F2628]/60 text-xs">
+                          <span className="text-[#FFA500] font-semibold">Токио</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="absolute inset-[-40px] rounded-full border border-[#36DE9A]/20 flex items-center justify-center animate-slow-spin">
+                      <div className="absolute left-[0%] transform -translate-x-1/2 flex flex-col items-center">
+                        <div className="w-3 h-3 bg-[#36DE9A] rounded-full mb-1 shadow-glow-green"></div>
+                        <div className="px-2 py-1 bg-[#0C1016] bg-opacity-80 backdrop-blur-sm rounded-md border border-[#1F2628]/60 text-xs">
+                          <span className="text-[#36DE9A] font-semibold">Лондон</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="absolute inset-[-60px] rounded-full border border-[#4A72FF]/20 flex items-center justify-center animate-reverse-slow-spin">
+                      <div className="absolute bottom-[10%] transform translate-y-1/2 flex flex-col items-center">
+                        <div className="w-3 h-3 bg-[#4A72FF] rounded-full mb-1 shadow-glow-blue"></div>
+                        <div className="px-2 py-1 bg-[#0C1016] bg-opacity-80 backdrop-blur-sm rounded-md border border-[#1F2628]/60 text-xs">
+                          <span className="text-[#4A72FF] font-semibold">Нью-Йорк</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Пульсирующие соединительные линии */}
+                  <div className="absolute inset-0">
+                    <svg viewBox="0 0 1000 500" className="w-full h-full">
+                      <line x1="250" y1="125" x2="450" y2="100" stroke="url(#pulsingGradient1)" strokeWidth="1" strokeDasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="100" to="0" dur="10s" repeatCount="indefinite" />
+                      </line>
+                      <line x1="450" y1="100" x2="700" y2="150" stroke="url(#pulsingGradient2)" strokeWidth="1" strokeDasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="100" to="0" dur="8s" repeatCount="indefinite" />
+                      </line>
+                      <line x1="700" y1="150" x2="550" y2="200" stroke="url(#pulsingGradient3)" strokeWidth="1" strokeDasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="100" to="0" dur="12s" repeatCount="indefinite" />
+                      </line>
+                      <line x1="250" y1="125" x2="350" y2="225" stroke="url(#pulsingGradient4)" strokeWidth="1" strokeDasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="100" to="0" dur="15s" repeatCount="indefinite" />
+                      </line>
+                      <line x1="350" y1="225" x2="550" y2="200" stroke="url(#pulsingGradient1)" strokeWidth="1" strokeDasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="100" to="0" dur="9s" repeatCount="indefinite" />
+                      </line>
+                      
+                      <defs>
+                        <linearGradient id="pulsingGradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#4A72FF" stopOpacity="0.2" />
+                          <stop offset="50%" stopColor="#4A72FF" stopOpacity="0.8" />
+                          <stop offset="100%" stopColor="#4A72FF" stopOpacity="0.2" />
+                          <animate attributeName="x1" from="0%" to="100%" dur="3s" repeatCount="indefinite" />
+                          <animate attributeName="x2" from="100%" to="200%" dur="3s" repeatCount="indefinite" />
+                        </linearGradient>
+                        <linearGradient id="pulsingGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#36DE9A" stopOpacity="0.2" />
+                          <stop offset="50%" stopColor="#36DE9A" stopOpacity="0.8" />
+                          <stop offset="100%" stopColor="#36DE9A" stopOpacity="0.2" />
+                          <animate attributeName="x1" from="0%" to="100%" dur="4s" repeatCount="indefinite" />
+                          <animate attributeName="x2" from="100%" to="200%" dur="4s" repeatCount="indefinite" />
+                        </linearGradient>
+                        <linearGradient id="pulsingGradient3" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#FFA500" stopOpacity="0.2" />
+                          <stop offset="50%" stopColor="#FFA500" stopOpacity="0.8" />
+                          <stop offset="100%" stopColor="#FFA500" stopOpacity="0.2" />
+                          <animate attributeName="x1" from="0%" to="100%" dur="5s" repeatCount="indefinite" />
+                          <animate attributeName="x2" from="100%" to="200%" dur="5s" repeatCount="indefinite" />
+                        </linearGradient>
+                        <linearGradient id="pulsingGradient4" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#FF5C5C" stopOpacity="0.2" />
+                          <stop offset="50%" stopColor="#FF5C5C" stopOpacity="0.8" />
+                          <stop offset="100%" stopColor="#FF5C5C" stopOpacity="0.2" />
+                          <animate attributeName="x1" from="0%" to="100%" dur="6s" repeatCount="indefinite" />
+                          <animate attributeName="x2" from="100%" to="200%" dur="6s" repeatCount="indefinite" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Информационная панель в нижней части */}
+              <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#0A0E14] via-[#0A0E14CC] to-transparent">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {/* Валютные пары */}
+                  <div className="bg-[#0F1214] border border-[#1F2628]/70 rounded-xl p-4">
+                    <div className="flex items-center mb-4">
+                      <div className="w-10 h-10 rounded-lg bg-[#FFA500]/10 flex items-center justify-center mr-3">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[#FFA500]">
+                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" fill="currentColor"/>
+                          <path d="M12.31 11.14c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.87 0 .53-.39 1.39-2.1 1.39-1.6 0-2.23-.72-2.32-1.64H8.04c.1 1.7 1.36 2.66 2.86 2.97V19h2.34v-1.67c1.52-.29 2.72-1.16 2.73-2.77-.01-2.2-1.9-2.96-3.66-3.42z" fill="currentColor"/>
+                        </svg>
+                      </div>
+                      <h3 className="text-lg font-bold">Валютные пары</h3>
+                    </div>
+                    <ul className="space-y-2">
+                      <li className="flex items-center justify-between text-sm">
+                        <span>EUR/USD</span>
+                        <span className="text-[#36DE9A]">1.0892 <span className="text-xs">+0.06%</span></span>
+                      </li>
+                      <li className="flex items-center justify-between text-sm">
+                        <span>GBP/JPY</span>
+                        <span className="text-[#36DE9A]">182.54 <span className="text-xs">+0.12%</span></span>
+                      </li>
+                      <li className="flex items-center justify-between text-sm">
+                        <span>USD/JPY</span>
+                        <span className="text-[#FF5C5C]">140.42 <span className="text-xs">-0.18%</span></span>
+                      </li>
+                    </ul>
+                  </div>
+                  
+                  {/* Криптовалюты */}
+                  <div className="bg-[#0F1214] border border-[#1F2628]/70 rounded-xl p-4">
+                    <div className="flex items-center mb-4">
+                      <div className="w-10 h-10 rounded-lg bg-[#4A72FF]/10 flex items-center justify-center mr-3">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[#4A72FF]">
+                          <path d="M12 1.75L5.75 12.25L12 16L18.25 12.25L12 1.75Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M5.75 13.5L12 22.25L18.25 13.5L12 17.25L5.75 13.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </div>
+                      <h3 className="text-lg font-bold">Криптовалюты</h3>
+                    </div>
+                    <ul className="space-y-2">
+                      <li className="flex items-center justify-between text-sm">
+                        <span>BTC/USD</span>
+                        <span className="text-[#36DE9A]">66,195.42 <span className="text-xs">+1.2%</span></span>
+                      </li>
+                      <li className="flex items-center justify-between text-sm">
+                        <span>ETH/USD</span>
+                        <span className="text-[#36DE9A]">3,248.65 <span className="text-xs">+0.8%</span></span>
+                      </li>
+                      <li className="flex items-center justify-between text-sm">
+                        <span>SOL/USD</span>
+                        <span className="text-[#FF5C5C]">142.31 <span className="text-xs">-0.5%</span></span>
+                      </li>
+                    </ul>
+                  </div>
+                  
+                  {/* Акции */}
+                  <div className="bg-[#0F1214] border border-[#1F2628]/70 rounded-xl p-4">
+                    <div className="flex items-center mb-4">
+                      <div className="w-10 h-10 rounded-lg bg-[#36DE9A]/10 flex items-center justify-center mr-3">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[#36DE9A]">
+                          <path d="M22 8.5H16L14 13.5L10 3.5L8 8.5H2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M3 19.5H21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M7 15.5H5V19.5H7V15.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M13 11.5H11V19.5H13V11.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M19 13.5H17V19.5H19V13.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </div>
+                      <h3 className="text-lg font-bold">Акции</h3>
+                    </div>
+                    <ul className="space-y-2">
+                      <li className="flex items-center justify-between text-sm">
+                        <span>AAPL</span>
+                        <span className="text-[#36DE9A]">189.84 <span className="text-xs">+1.5%</span></span>
+                      </li>
+                      <li className="flex items-center justify-between text-sm">
+                        <span>AMZN</span>
+                        <span className="text-[#36DE9A]">182.15 <span className="text-xs">+0.7%</span></span>
+                      </li>
+                      <li className="flex items-center justify-between text-sm">
+                        <span>MSFT</span>
+                        <span className="text-[#36DE9A]">429.89 <span className="text-xs">+0.3%</span></span>
+                      </li>
+                    </ul>
+                  </div>
+                  
+                  {/* Сырьевые товары */}
+                  <div className="bg-[#0F1214] border border-[#1F2628]/70 rounded-xl p-4">
+                    <div className="flex items-center mb-4">
+                      <div className="w-10 h-10 rounded-lg bg-[#FF5C5C]/10 flex items-center justify-center mr-3">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[#FF5C5C]">
+                          <path d="M2 22H22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M3 22L3 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M7 22L7 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M11 22L11 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M15 22L15 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M19 22L19 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M2 14L22 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </div>
+                      <h3 className="text-lg font-bold">Товары</h3>
+                    </div>
+                    <ul className="space-y-2">
+                      <li className="flex items-center justify-between text-sm">
+                        <span>Золото</span>
+                        <span className="text-[#36DE9A]">2,428.15 <span className="text-xs">+0.4%</span></span>
+                      </li>
+                      <li className="flex items-center justify-between text-sm">
+                        <span>Нефть</span>
+                        <span className="text-[#FF5C5C]">82.32 <span className="text-xs">-0.6%</span></span>
+                      </li>
+                      <li className="flex items-center justify-between text-sm">
+                        <span>Серебро</span>
+                        <span className="text-[#36DE9A]">29.78 <span className="text-xs">+1.1%</span></span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Призыв к действию */}
+            <div className="text-center mt-8">
+              <Button 
+                className={`bg-gradient-to-r from-[#FFA500] to-[#FF5C5C] hover:from-[#FF8C00] hover:to-[#FF4040] text-white font-medium px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all ${mounted ? 'animate-fadeIn delay-1100' : 'opacity-0'}`}
+                onClick={() => toggleAuthModal(true)}
+              >
+                Начать торговлю на мировых рынках <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </div>
+          </div>
+            
+          {/* Мобильная торговля */}
+          <div className="mb-32 relative overflow-hidden">
+            <div className="absolute -z-10 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] opacity-10 bg-[radial-gradient(ellipse_at_center,#36DE9A20,transparent_70%)]"></div>
+            
+            <div className="text-center mb-16">
+              <div className={`inline-block px-4 py-1.5 bg-[#36DE9A]/10 border border-[#36DE9A]/20 rounded-full text-sm text-[#36DE9A] font-medium mb-4 ${mounted ? 'animate-fadeIn delay-700' : 'opacity-0'}`}>
+                Торговля в любом месте
+              </div>
+              <h2 className={`text-4xl sm:text-5xl font-bold mb-4 ${mounted ? 'animate-fadeIn delay-800' : 'opacity-0'}`}>
+                Мобильная <span className="text-[#36DE9A]">торговая платформа</span>
+              </h2>
+              <p className={`text-gray-400 max-w-xl mx-auto ${mounted ? 'animate-fadeIn delay-900' : 'opacity-0'}`}>
+                Торгуйте на любом устройстве без ограничений в функциональности
+              </p>
+            </div>
+            
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
+              {/* Описание */}
+              <div className={`lg:w-1/2 space-y-8 ${mounted ? 'animate-slideInLeft delay-900' : 'opacity-0'}`}>
+                <div className="flex items-start">
+                  <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-[#36DE9A]/20 to-[#36DE9A]/10 rounded-2xl flex items-center justify-center mr-4 mt-1">
+                    <div className="h-5 w-5 text-[#36DE9A]">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                        <line x1="12" y1="18" x2="12" y2="18" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Адаптивный интерфейс</h3>
+                    <p className="text-gray-300">Платформа автоматически адаптируется под размер экрана вашего устройства, обеспечивая комфортную торговлю на смартфонах, планшетах и ПК.</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start">
+                  <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-[#36DE9A]/20 to-[#36DE9A]/10 rounded-2xl flex items-center justify-center mr-4 mt-1">
+                    <div className="h-5 w-5 text-[#36DE9A]">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M3 6l9 6l9 -6" />
+                        <path d="M3 12l9 6l9 -6" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Полная функциональность</h3>
+                    <p className="text-gray-300">Вся мощь торговой платформы доступна на мобильных устройствах: индикаторы, графики, отложенные ордера и все типы торговли без ограничений.</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start">
+                  <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-[#36DE9A]/20 to-[#36DE9A]/10 rounded-2xl flex items-center justify-center mr-4 mt-1">
+                    <div className="h-5 w-5 text-[#36DE9A]">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M20 11A8.1 8.1 0 0 0 4.5 9" />
+                        <path d="M4 5v4h4" />
+                        <path d="M4 13a8.1 8.1 0 0 0 15.5 2" />
+                        <path d="M20 19v-4h-4" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Синхронизация в реальном времени</h3>
+                    <p className="text-gray-300">Продолжайте торговлю на любом устройстве - ваши сделки, настройки и данные синхронизируются автоматически в режиме реального времени.</p>
+                  </div>
+                </div>
+                
+                <div className="pt-4">
+                  <Button 
+                    className="bg-gradient-to-r from-[#0984e3] to-[#4cd964] hover:from-[#0876cb] hover:to-[#45c259] text-white font-medium px-8 py-4 rounded-xl shadow-[0_4px_15px_rgba(9,132,227,0.3)] hover:shadow-[0_6px_20px_rgba(9,132,227,0.4)] transition-all"
+                    onClick={() => toggleAuthModal(true)}
+                  >
+                    Начать торговлю прямо сейчас <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </div>
+              </div>
+              
+              {/* Изображение мобильного устройства */}
+              <div className={`lg:w-1/2 perspective-container ${mounted ? 'animate-slideInRight delay-1000' : 'opacity-0'}`}>
+                <div className="card-3d relative rounded-3xl overflow-hidden border-8 border-[#0a0e14] shadow-[0_20px_50px_rgba(0,0,0,0.5)] transform rotate-z-2 rotate-y-5 max-w-[320px] mx-auto">
+                  {/* Мобильный интерфейс */}
+                  <div className="bg-[#080F20] aspect-[9/16] relative overflow-hidden">
+                    {/* Статус-бар */}
+                    <div className="h-8 bg-[#0a0e14] flex items-center justify-between px-4">
+                      <div className="text-xs text-white">21:42</div>
+                      <div className="flex items-center space-x-1">
+                        <div className="h-2 w-2 rounded-full bg-[#36DE9A]"></div>
+                        <div className="text-xs text-white">WiFi</div>
+                        <div className="ml-2 w-6">
+                          <svg viewBox="0 0 24 24" className="h-3" fill="white">
+                            <path d="M0,15 L2,15 L2,9 L0,9 L0,15 Z M3,17 L5,17 L5,7 L3,7 L3,17 Z M6,19 L8,19 L8,5 L6,5 L6,19 Z M9,21 L11,21 L11,3 L9,3 L9,21 Z M12,21 L14,21 L14,3 L12,3 L12,21 Z" />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Верхний бар приложения */}
+                    <div className="h-12 bg-[#0C1016] flex items-center justify-between px-4">
+                      <div className="flex items-center">
+                        <div className="w-8 h-8 rounded-md overflow-hidden flex items-center justify-center shadow-sm animate-pulse">
+                          <img src={logoSvg} alt="Logo" className="w-full h-full object-cover" />
+                        </div>
+                        <div className="text-white font-semibold ml-2">TradePro</div>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <div className="w-5 h-5 text-[#36DE9A]">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M12 5v14" />
+                            <path d="M5 12h14" />
+                          </svg>
+                        </div>
+                        <div className="w-5 h-5 text-white">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M20 5H4a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z" />
+                            <path d="M20 12H4a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1Z" />
+                            <path d="M20 19H4a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1Z" />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* График */}
+                    <div className="h-[40%] bg-[#0a0e14] relative">
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <svg width="100%" height="100%" viewBox="0 0 300 150" className="chart-animation">
+                          <path 
+                            d="M0,75 C20,60 40,90 60,80 C80,70 100,50 120,65 C140,80 160,70 180,50 C200,30 220,40 240,25 C260,10 280,35 300,30" 
+                            fill="none" 
+                            stroke="#36DE9A" 
+                            strokeWidth="2"
+                            className="animate-chart"
+                          />
+                          <path 
+                            d="M0,75 C20,60 40,90 60,80 C80,70 100,50 120,65 C140,80 160,70 180,50 C200,30 220,40 240,25 C260,10 280,35 300,30 L300,150 L0,150 Z" 
+                            fill="url(#mobileChartGradient)" 
+                            fillOpacity="0.2"
+                            className="animate-chart"
+                          />
+                          <defs>
+                            <linearGradient id="mobileChartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                              <stop offset="0%" stopColor="#36DE9A" stopOpacity="0.5" />
+                              <stop offset="100%" stopColor="#36DE9A" stopOpacity="0" />
+                            </linearGradient>
+                          </defs>
+                        </svg>
+                      </div>
+                      <div className="absolute bottom-4 right-4 px-2 py-1 text-xs bg-[#0F1214]/70 rounded text-[#36DE9A] border border-[#1F2628]/60">
+                        EUR/USD: 1.0912 +0.02%
+                      </div>
+                    </div>
+                    
+                    {/* Торговые кнопки */}
+                    <div className="h-[15%] bg-[#0C1016] flex items-center justify-center gap-4 px-4">
+                      <div className="flex-1 h-12 bg-[#FF5C5C] rounded-lg flex items-center justify-center text-white font-bold shadow-md">
+                        <ArrowDown className="mr-2 h-4 w-4" /> ВНИЗ
+                      </div>
+                      <div className="flex-1 h-12 bg-[#36DE9A] rounded-lg flex items-center justify-center text-white font-bold shadow-md">
+                        <ArrowUp className="mr-2 h-4 w-4" /> ВВЕРХ
+                      </div>
+                    </div>
+                    
+                    {/* Активные сделки */}
+                    <div className="h-[30%] bg-[#080F20] p-3">
+                      <div className="text-xs text-gray-400 mb-2">Активные сделки</div>
+                      <div className="space-y-2">
+                        <div className="bg-[#0a0e14] px-3 py-2 rounded-md flex items-center justify-between">
+                          <div>
+                            <div className="text-[11px] text-white font-medium">EUR/USD</div>
+                            <div className="text-[9px] text-gray-400">Сумма: $50</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-[11px] text-[#36DE9A] font-medium">+$47.50</div>
+                            <div className="text-[9px] text-gray-400">Закрытие через: 15с</div>
+                          </div>
+                        </div>
+                        <div className="bg-[#0a0e14] px-3 py-2 rounded-md flex items-center justify-between opacity-60">
+                          <div>
+                            <div className="text-[11px] text-white font-medium">BTC/USD</div>
+                            <div className="text-[9px] text-gray-400">Сумма: $100</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-[11px] text-[#FF5C5C] font-medium">-$5.00</div>
+                            <div className="text-[9px] text-gray-400">Закрытие через: 1м 20с</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Нижняя навигация */}
+                    <div className="h-[10%] bg-[#0a0e14] flex items-center justify-between px-6">
+                      <div className="flex flex-col items-center">
+                        <div className="w-6 h-6 text-[#36DE9A]">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                            <polyline points="9 22 9 12 15 12 15 22" />
+                          </svg>
+                        </div>
+                        <div className="text-[8px] text-white mt-1">Главная</div>
+                      </div>
+                      <div className="flex flex-col items-center">
+                        <div className="w-6 h-6 text-white">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                          </svg>
+                        </div>
+                        <div className="text-[8px] text-white mt-1">Портфель</div>
+                      </div>
+                      <div className="flex flex-col items-center">
+                        <div className="w-6 h-6 text-white">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                          </svg>
+                        </div>
+                        <div className="text-[8px] text-white mt-1">История</div>
+                      </div>
+                      <div className="flex flex-col items-center">
+                        <div className="w-6 h-6 text-white">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <circle cx="12" cy="8" r="5" />
+                            <path d="M20 21v-2a7 7 0 0 0-14 0v2" />
+                          </svg>
+                        </div>
+                        <div className="text-[8px] text-white mt-1">Профиль</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="mb-32 text-center">
+            <h2 className={`text-4xl sm:text-5xl font-bold mb-10 ${mounted ? 'animate-fadeIn delay-900' : 'opacity-0'}`}>
+              Начните торговать <span className="text-[#36DE9A]">прямо сейчас</span>
+            </h2>
+            <p className={`text-gray-300 text-xl mb-8 max-w-3xl mx-auto ${mounted ? 'animate-fadeIn delay-1000' : 'opacity-0'}`}>
+              Регистрация занимает меньше минуты. Откройте счет и начните торговать на нашей передовой платформе.
+            </p>
+            <div className={`flex flex-col sm:flex-row items-center justify-center gap-4 ${mounted ? 'animate-fadeIn delay-1100' : 'opacity-0'}`}>
+              <Button 
+                className="w-full sm:w-auto bg-gradient-to-r from-[#0984e3] to-[#4cd964] hover:from-[#0876cb] hover:to-[#45c259] text-white font-bold px-8 py-6 shadow-[0_4px_15px_rgba(9,132,227,0.3)] text-lg"
+                onClick={() => toggleAuthModal(true)}
+              >
+                Зарегистрироваться бесплатно <ChevronRight className="ml-1" />
+              </Button>
+              <Button 
+                variant="outline"
+                className="w-full sm:w-auto border-[#0984e3] text-transparent bg-gradient-to-r from-[#0984e3] to-[#4cd964] bg-clip-text hover:bg-[#0984e3]/10 px-8 py-6 text-lg"
+                onClick={() => toggleAuthModal(true)}
+              >
+                Войти в платформу
+              </Button>
+            </div>
+          </div>
+        </main>
+      </div>
+      
+      <div className="container mx-auto px-4 pb-8 relative z-10">
+        <footer className="border-t border-[#1F2628] pt-10">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <div className="flex items-center mb-6 md:mb-0">
+              <div className="w-10 h-10 rounded-lg overflow-hidden flex items-center justify-center shadow-lg mr-3">
+                <img src={logoSvg} alt="Logo" className="w-full h-full object-cover" />
+              </div>
+              <p className="text-sm text-gray-400">© 2025 <span className="bg-gradient-to-r from-[#0984e3] to-[#4cd964] text-transparent bg-clip-text font-semibold">ProTradeOption</span>. Все права защищены.</p>
+            </div>
+            <div className="flex gap-6">
+              <a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">Условия использования</a>
+              <a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">Политика конфиденциальности</a>
+              <a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">Поддержка</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  );

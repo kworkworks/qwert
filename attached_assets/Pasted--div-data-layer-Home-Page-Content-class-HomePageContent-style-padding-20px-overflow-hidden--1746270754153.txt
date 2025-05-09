@@ -1,0 +1,58 @@
+<div data-layer="Home-Page-Content" class="HomePageContent" style="padding: 20px; overflow: hidden; border-radius: 5px; border: 1px #9747FF solid; justify-content: flex-start; align-items: flex-start; gap: 24px; display: inline-flex">
+  <div data-layer="Screen=Default" class="ScreenDefault" style="width: 920px; height: 814px; padding-bottom: 24px; background: var(--Neutral-6, #13181A); flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 18px; display: inline-flex">
+    <div data-layer="Frame 247" class="Frame247" style="width: 920px; flex: 1 1 0; justify-content: flex-start; align-items: flex-start; gap: 18px; display: inline-flex">
+      <div data-layer="First" class="First" style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 9px; display: inline-flex">
+        <div data-layer="Group-Title" class="GroupTitle" style="align-self: stretch; padding-left: 9px; padding-right: 9px; padding-top: 6px; padding-bottom: 6px; overflow: hidden; border-radius: 6px; justify-content: flex-start; align-items: center; gap: 3px; display: inline-flex">
+          <div data-layer="Label" class="Label" style="color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Прибыль</div>
+        </div>
+        <div data-layer="User-Card" class="UserCard" style="align-self: stretch; flex: 1 1 0; padding: 9px; border-radius: 14px; outline: 1px var(--Neutral-18, #2A3437) solid; outline-offset: -0.50px"></div>
+      </div>
+      <div data-layer="First" class="First" style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 9px; display: inline-flex">
+        <div data-layer="Group-Title" class="GroupTitle" style="align-self: stretch; padding-left: 9px; padding-right: 9px; padding-top: 6px; padding-bottom: 6px; overflow: hidden; border-radius: 6px; justify-content: flex-start; align-items: center; gap: 3px; display: inline-flex">
+          <div data-layer="Label" class="Label" style="color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Пополнения</div>
+        </div>
+        <div data-layer="User-Card" class="UserCard" style="align-self: stretch; flex: 1 1 0; padding: 9px; border-radius: 14px; outline: 1px var(--Neutral-18, #2A3437) solid; outline-offset: -0.50px"></div>
+      </div>
+    </div>
+    <div data-layer="Frame 248" class="Frame248" style="width: 920px; justify-content: flex-start; align-items: flex-start; gap: 18px; display: inline-flex">
+      <div data-layer="First" class="First" style="flex: 1 1 0; align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 9px; display: inline-flex">
+        <div data-layer="Group-Title" class="GroupTitle" style="align-self: stretch; padding-left: 9px; padding-right: 9px; padding-top: 6px; padding-bottom: 6px; overflow: hidden; border-radius: 6px; justify-content: flex-start; align-items: center; gap: 3px; display: inline-flex">
+          <div data-layer="Label" class="Label" style="width: 73px; color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Онлайн</div>
+        </div>
+        <div data-layer="User-Card" class="UserCard" style="align-self: stretch; flex: 1 1 0; padding: 9px; border-radius: 14px; outline: 1px var(--Neutral-18, #2A3437) solid; outline-offset: -0.50px"></div>
+      </div>
+      <div data-layer="First" class="First" style="flex: 1 1 0; height: 386px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 9px; display: inline-flex">
+        <div data-layer="Group-Title" class="GroupTitle" style="align-self: stretch; padding-left: 9px; padding-right: 9px; padding-top: 6px; padding-bottom: 6px; overflow: hidden; border-radius: 6px; justify-content: flex-start; align-items: center; gap: 3px; display: inline-flex">
+          <div data-layer="Label" class="Label" style="color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Регистрации</div>
+        </div>
+        <div data-layer="User-Card" class="UserCard" style="align-self: stretch; flex: 1 1 0; padding: 9px; border-radius: 14px; outline: 1px var(--Neutral-18, #2A3437) solid; outline-offset: -0.50px"></div>
+      </div>
+    </div>
+  </div>
+  <div data-layer="Screen=Mobile" class="ScreenMobile" style="width: 344px; height: 1278px; padding-bottom: 24px; background: var(--Neutral-6, #13181A); flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 18px; display: inline-flex">
+    <div data-layer="First" class="First" style="align-self: stretch; height: 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 9px; display: flex">
+      <div data-layer="Group-Title" class="GroupTitle" style="align-self: stretch; padding-left: 9px; padding-right: 9px; padding-top: 6px; padding-bottom: 6px; overflow: hidden; border-radius: 6px; justify-content: flex-start; align-items: center; gap: 3px; display: inline-flex">
+        <div data-layer="Label" class="Label" style="color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Прибыль</div>
+      </div>
+      <div data-layer="User-Card" class="UserCard" style="align-self: stretch; flex: 1 1 0; padding: 9px; border-radius: 14px; outline: 1px var(--Neutral-18, #2A3437) solid; outline-offset: -0.50px"></div>
+    </div>
+    <div data-layer="First" class="First" style="align-self: stretch; height: 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 9px; display: flex">
+      <div data-layer="Group-Title" class="GroupTitle" style="align-self: stretch; padding-left: 9px; padding-right: 9px; padding-top: 6px; padding-bottom: 6px; overflow: hidden; border-radius: 6px; justify-content: flex-start; align-items: center; gap: 3px; display: inline-flex">
+        <div data-layer="Label" class="Label" style="color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Пополнения</div>
+      </div>
+      <div data-layer="User-Card" class="UserCard" style="align-self: stretch; flex: 1 1 0; padding: 9px; border-radius: 14px; outline: 1px var(--Neutral-18, #2A3437) solid; outline-offset: -0.50px"></div>
+    </div>
+    <div data-layer="First" class="First" style="align-self: stretch; height: 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 9px; display: flex">
+      <div data-layer="Group-Title" class="GroupTitle" style="align-self: stretch; padding-left: 9px; padding-right: 9px; padding-top: 6px; padding-bottom: 6px; overflow: hidden; border-radius: 6px; justify-content: flex-start; align-items: center; gap: 3px; display: inline-flex">
+        <div data-layer="Label" class="Label" style="width: 73px; color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Онлайн</div>
+      </div>
+      <div data-layer="User-Card" class="UserCard" style="align-self: stretch; flex: 1 1 0; padding: 9px; border-radius: 14px; outline: 1px var(--Neutral-18, #2A3437) solid; outline-offset: -0.50px"></div>
+    </div>
+    <div data-layer="First" class="First" style="align-self: stretch; height: 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 9px; display: flex">
+      <div data-layer="Group-Title" class="GroupTitle" style="align-self: stretch; padding-left: 9px; padding-right: 9px; padding-top: 6px; padding-bottom: 6px; overflow: hidden; border-radius: 6px; justify-content: flex-start; align-items: center; gap: 3px; display: inline-flex">
+        <div data-layer="Label" class="Label" style="color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Регистрации</div>
+      </div>
+      <div data-layer="User-Card" class="UserCard" style="align-self: stretch; flex: 1 1 0; padding: 9px; border-radius: 14px; outline: 1px var(--Neutral-18, #2A3437) solid; outline-offset: -0.50px"></div>
+    </div>
+  </div>
+</div>

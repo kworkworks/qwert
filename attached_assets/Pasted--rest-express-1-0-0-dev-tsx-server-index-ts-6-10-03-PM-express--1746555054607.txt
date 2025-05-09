@@ -1,0 +1,322 @@
+
+> rest-express@1.0.0 dev
+> tsx server/index.ts
+
+6:10:03 PM [express] Переменные окружения загружены из .env файла
+6:10:03 PM [express] Инициализация базы данных PostgreSQL...
+Checking if database needs initialization...
+Database already initialized, skipping initialization.
+6:10:03 PM [express] База данных успешно инициализирована
+Запуск всех миграций данных
+Таблица transactions создана или уже существует
+Начинаем миграцию данных из nowpayments_transactions в transactions
+Найдено 0 транзакций в таблице nowpayments_transactions
+Нет данных для миграции в таблице nowpayments_transactions
+Все миграции выполнены успешно
+Инициализированы автоматические процессы для базы данных
+Инициализированы автоматические процессы для базы данных
+Настройка автоматического резервного копирования...
+Настроено автоматическое резервное копирование
+Настройка автоматического сброса ежедневной статистики...
+Следующий сброс статистики запланирован через 350 минут
+Настроен автоматический сброс ежедневной статистики
+Настроено автоматическое обновление цен активов каждые 30 секунд с волатильностью 0.2%
+Настроено автоматическое обновление цен активов
+Результат запроса: Result {
+  command: 'SELECT',
+  rowCount: 0,
+  oid: null,
+  rows: [],
+  fields: [
+    Field {
+      name: 'id',
+      tableID: 32785,
+      columnID: 1,
+      dataTypeID: 23,
+      dataTypeSize: 4,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'name',
+      tableID: 32785,
+      columnID: 2,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'symbol',
+      tableID: 32785,
+      columnID: 3,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'current_price',
+      tableID: 32785,
+      columnID: 4,
+      dataTypeID: 1700,
+      dataTypeSize: -1,
+      dataTypeModifier: 655369,
+      format: 'text'
+    },
+    Field {
+      name: 'is_active',
+      tableID: 32785,
+      columnID: 5,
+      dataTypeID: 16,
+      dataTypeSize: 1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'type',
+      tableID: 32785,
+      columnID: 6,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'category',
+      tableID: 32785,
+      columnID: 7,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'icon_url',
+      tableID: 32785,
+      columnID: 8,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'updated_at',
+      tableID: 32785,
+      columnID: 9,
+      dataTypeID: 1114,
+      dataTypeSize: 8,
+      dataTypeModifier: -1,
+      format: 'text'
+    }
+  ],
+  _parsers: [
+    [Function: parseInteger],
+    [Function: noParse],
+    [Function: noParse],
+    [Function: noParse],
+    [Function: parseBool],
+    [Function: noParse],
+    [Function: noParse],
+    [Function: noParse],
+    [Function (anonymous)]
+  ],
+  _types: { getTypeParser: [Function: getTypeParser] },
+  RowCtor: null,
+  rowAsArray: false
+}
+Получены активы: []
+Обновлены цены 0 активов
+6:10:03 PM [express] serving on port 5000
+Browserslist: browsers data (caniuse-lite) is 7 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Проверка необходимости сброса ежедневной статистики...
+Ошибка при сбросе ежедневной статистики: error: column "today_trades" of relation "users" does not exist
+    at file:///home/runner/workspace/node_modules/@neondatabase/serverless/index.mjs:1345:74
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Function.resetDailyStatistics (/home/runner/workspace/server/statistics-service.ts:16:22)
+    at async Timeout._onTimeout (/home/runner/workspace/server/statistics-service.ts:510:5) {
+  length: 132,
+  severity: 'ERROR',
+  code: '42703',
+  detail: undefined,
+  hint: undefined,
+  position: '20',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'analyze.c',
+  line: '2527',
+  routine: 'transformUpdateTargetList'
+}
+Получен запрос на регистрацию: { email: 'mikhailkonovalovvv@gmail.com', password: '12345678' }
+Регистрация пользователя: {
+  username: 'mikhailkonovalovvv',
+  email: 'mikhailkonovalovvv@gmail.com'
+}
+Начинаем процесс регистрации пользователя {
+  username: 'mikhailkonovalovvv',
+  email: 'mikhailkonovalovvv@gmail.com',
+  accountType: 'standard'
+}
+Ошибка при регистрации пользователя: error: column "public_id" does not exist
+    at file:///home/runner/workspace/node_modules/@neondatabase/serverless/index.mjs:1345:74
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async NeonPreparedQuery.execute (/home/runner/workspace/node_modules/src/neon-serverless/session.ts:102:18)
+    at async Function.registerUser (/home/runner/workspace/server/user-service.ts:85:28)
+    at async <anonymous> (/home/runner/workspace/server/routes.ts:344:24) {
+  length: 109,
+  severity: 'ERROR',
+  code: '42703',
+  detail: undefined,
+  hint: undefined,
+  position: '14',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '3722',
+  routine: 'errorMissingColumn'
+}
+6:10:29 PM [express] POST /api/register 400 in 132ms :: {"error":"Invalid user data"}
+Результат запроса: Result {
+  command: 'SELECT',
+  rowCount: 0,
+  oid: null,
+  rows: [],
+  fields: [
+    Field {
+      name: 'id',
+      tableID: 32785,
+      columnID: 1,
+      dataTypeID: 23,
+      dataTypeSize: 4,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'name',
+      tableID: 32785,
+      columnID: 2,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'symbol',
+      tableID: 32785,
+      columnID: 3,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'current_price',
+      tableID: 32785,
+      columnID: 4,
+      dataTypeID: 1700,
+      dataTypeSize: -1,
+      dataTypeModifier: 655369,
+      format: 'text'
+    },
+    Field {
+      name: 'is_active',
+      tableID: 32785,
+      columnID: 5,
+      dataTypeID: 16,
+      dataTypeSize: 1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'type',
+      tableID: 32785,
+      columnID: 6,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'category',
+      tableID: 32785,
+      columnID: 7,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'icon_url',
+      tableID: 32785,
+      columnID: 8,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'updated_at',
+      tableID: 32785,
+      columnID: 9,
+      dataTypeID: 1114,
+      dataTypeSize: 8,
+      dataTypeModifier: -1,
+      format: 'text'
+    }
+  ],
+  _parsers: [
+    [Function: parseInteger],
+    [Function: noParse],
+    [Function: noParse],
+    [Function: noParse],
+    [Function: parseBool],
+    [Function: noParse],
+    [Function: noParse],
+    [Function: noParse],
+    [Function (anonymous)]
+  ],
+  _types: { getTypeParser: [Function: getTypeParser] },
+  RowCtor: null,
+  rowAsArray: false
+}
+Получены активы: []
+Обновлены цены 0 активов
+Ошибка при аутентификации пользователя: error: column "public_id" does not exist
+    at file:///home/runner/workspace/node_modules/@neondatabase/serverless/index.mjs:1345:74
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async NeonPreparedQuery.execute (/home/runner/workspace/node_modules/src/neon-serverless/session.ts:102:18)
+    at async Function.authenticateUser (/home/runner/workspace/server/user-service.ts:172:20)
+    at async <anonymous> (/home/runner/workspace/server/routes.ts:403:22) {
+  length: 109,
+  severity: 'ERROR',
+  code: '42703',
+  detail: undefined,
+  hint: undefined,
+  position: '14',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '3722',
+  routine: 'errorMissingColumn'
+}
+6:10:35 PM [express] POST /api/login 401 in 25ms :: {"error":"Invalid credentials"}

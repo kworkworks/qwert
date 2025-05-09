@@ -1,0 +1,176 @@
+<div data-layer="Sidebar" class="Sidebar" style="height: 1000px; padding: 12px; background: var(--Neutral-2, #0C0F10); overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: center; gap: 9px; display: inline-flex">
+  <div data-layer="Header" class="Header" style="align-self: stretch; padding-left: 11px; padding-right: 11px; padding-top: 9px; padding-bottom: 9px; overflow: hidden; justify-content: flex-start; align-items: center; gap: 9px; display: inline-flex">
+    <div data-svg-wrapper data-layer="Intersect" class="Intersect">
+      <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9.16623 0H12.2944L10.4042 5.86874C10.2444 6.36466 9.78296 6.70085 9.26196 6.70085H7.00855L9.16623 0Z" fill="white"/>
+      <path d="M9.16623 0H12.2944L10.4042 5.86874C10.2444 6.36466 9.78296 6.70085 9.26196 6.70085H7.00855L9.16623 0Z" fill="url(#paint0_radial_830_33946)"/>
+      <path d="M9.16623 0H12.2944L10.4042 5.86874C10.2444 6.36466 9.78296 6.70085 9.26196 6.70085H7.00855L9.16623 0Z" fill="url(#paint1_linear_830_33946)" fill-opacity="0.25" style="mix-blend-mode:overlay"/>
+      <path d="M8.30769 0H7.52609C6.13987 0 4.91128 0.892542 4.4828 2.21088L2.84411 7.25273L2.42735 8.54701H4.68075C5.20176 8.54701 5.66324 8.21081 5.82297 7.71488L8.30769 0Z" fill="white"/>
+      <path d="M8.30769 0H7.52609C6.13987 0 4.91128 0.892542 4.4828 2.21088L2.84411 7.25273L2.42735 8.54701H4.68075C5.20176 8.54701 5.66324 8.21081 5.82297 7.71488L8.30769 0Z" fill="url(#paint2_radial_830_33946)"/>
+      <path d="M8.30769 0H7.52609C6.13987 0 4.91128 0.892542 4.4828 2.21088L2.84411 7.25273L2.42735 8.54701H4.68075C5.20176 8.54701 5.66324 8.21081 5.82297 7.71488L8.30769 0Z" fill="url(#paint3_linear_830_33946)" fill-opacity="0.25" style="mix-blend-mode:overlay"/>
+      <path d="M2.15677 9.36752L0.990277 12.9565H0.989184C0.500952 14.4587 1.62068 16 3.2002 16H4.16063C5.20029 16 6.12174 15.3306 6.4431 14.3418L6.5815 13.916C6.74218 13.4217 7.2029 13.087 7.72273 13.087H13.1133C14.8504 13.087 16.389 11.9658 16.9211 10.3122L19.2974 2.9271C19.7629 1.48054 18.684 0 17.1644 0L16.1588 3.12211C15.8394 4.11394 14.9164 4.78632 13.8744 4.78632H11.6148L11.2699 5.8571C10.9505 6.84896 10.0275 7.52137 8.98547 7.52137H6.74729L6.68872 7.70326C6.36927 8.69512 5.4463 9.36752 4.40427 9.36752H2.15677Z" fill="white"/>
+      <path d="M2.15677 9.36752L0.990277 12.9565H0.989184C0.500952 14.4587 1.62068 16 3.2002 16H4.16063C5.20029 16 6.12174 15.3306 6.4431 14.3418L6.5815 13.916C6.74218 13.4217 7.2029 13.087 7.72273 13.087H13.1133C14.8504 13.087 16.389 11.9658 16.9211 10.3122L19.2974 2.9271C19.7629 1.48054 18.684 0 17.1644 0L16.1588 3.12211C15.8394 4.11394 14.9164 4.78632 13.8744 4.78632H11.6148L11.2699 5.8571C10.9505 6.84896 10.0275 7.52137 8.98547 7.52137H6.74729L6.68872 7.70326C6.36927 8.69512 5.4463 9.36752 4.40427 9.36752H2.15677Z" fill="url(#paint4_radial_830_33946)"/>
+      <path d="M2.15677 9.36752L0.990277 12.9565H0.989184C0.500952 14.4587 1.62068 16 3.2002 16H4.16063C5.20029 16 6.12174 15.3306 6.4431 14.3418L6.5815 13.916C6.74218 13.4217 7.2029 13.087 7.72273 13.087H13.1133C14.8504 13.087 16.389 11.9658 16.9211 10.3122L19.2974 2.9271C19.7629 1.48054 18.684 0 17.1644 0L16.1588 3.12211C15.8394 4.11394 14.9164 4.78632 13.8744 4.78632H11.6148L11.2699 5.8571C10.9505 6.84896 10.0275 7.52137 8.98547 7.52137H6.74729L6.68872 7.70326C6.36927 8.69512 5.4463 9.36752 4.40427 9.36752H2.15677Z" fill="url(#paint5_linear_830_33946)" fill-opacity="0.25" style="mix-blend-mode:overlay"/>
+      <path d="M16.3024 0L15.2931 3.1337C15.1333 3.62962 14.6719 3.96581 14.1508 3.96581H11.8974L13.1744 0H16.3024Z" fill="white"/>
+      <path d="M16.3024 0L15.2931 3.1337C15.1333 3.62962 14.6719 3.96581 14.1508 3.96581H11.8974L13.1744 0H16.3024Z" fill="url(#paint6_radial_830_33946)"/>
+      <path d="M16.3024 0L15.2931 3.1337C15.1333 3.62962 14.6719 3.96581 14.1508 3.96581H11.8974L13.1744 0H16.3024Z" fill="url(#paint7_linear_830_33946)" fill-opacity="0.25" style="mix-blend-mode:overlay"/>
+      <defs>
+      <radialGradient id="paint0_radial_830_33946" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(15.9891) rotate(123.555) scale(17.2555 19.3264)">
+      <stop stop-color="#36DE9A"/>
+      <stop offset="1" stop-color="#3168D5"/>
+      </radialGradient>
+      <linearGradient id="paint1_linear_830_33946" x1="17.984" y1="1.96875" x2="10.9376" y2="17.6657" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="paint2_radial_830_33946" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(15.9891) rotate(123.555) scale(17.2555 19.3264)">
+      <stop stop-color="#36DE9A"/>
+      <stop offset="1" stop-color="#3168D5"/>
+      </radialGradient>
+      <linearGradient id="paint3_linear_830_33946" x1="17.984" y1="1.96875" x2="10.9376" y2="17.6657" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="paint4_radial_830_33946" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(15.9891) rotate(123.555) scale(17.2555 19.3264)">
+      <stop stop-color="#36DE9A"/>
+      <stop offset="1" stop-color="#3168D5"/>
+      </radialGradient>
+      <linearGradient id="paint5_linear_830_33946" x1="17.984" y1="1.96875" x2="10.9376" y2="17.6657" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="paint6_radial_830_33946" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(15.9891) rotate(123.555) scale(17.2555 19.3264)">
+      <stop stop-color="#36DE9A"/>
+      <stop offset="1" stop-color="#3168D5"/>
+      </radialGradient>
+      <linearGradient id="paint7_linear_830_33946" x1="17.984" y1="1.96875" x2="10.9376" y2="17.6657" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+      </linearGradient>
+      </defs>
+      </svg>
+    </div>
+    <div data-layer="Label" class="Label" style="flex: 1 1 0; color: var(--Neutral-136, white); font-size: 15px; font-family: Inter Display; font-weight: 500; line-height: 15px; letter-spacing: 0.32px; word-wrap: break-word">Управление</div>
+  </div>
+  <div data-layer="Search" data-mode="Default" data-state="Default" class="Search" style="align-self: stretch; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 9px; display: inline-flex">
+    <div data-svg-wrapper data-layer="Search" class="Search" style="position: relative">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 14L11.1333 11.1333M12.6667 7.33333C12.6667 10.2789 10.2789 12.6667 7.33333 12.6667C4.38781 12.6667 2 10.2789 2 7.33333C2 4.38781 4.38781 2 7.33333 2C10.2789 2 12.6667 4.38781 12.6667 7.33333Z" stroke="var(--Neutral-48, #637A80)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div data-layer="Label" class="Label" style="flex: 1 1 0; color: var(--Neutral-48, #637A80); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Никнейм или UID</div>
+  </div>
+  <div data-layer="Header" class="Header" style="align-self: stretch; padding-left: 9px; padding-right: 9px; padding-top: 3px; padding-bottom: 3px; overflow: hidden; justify-content: flex-start; align-items: center; gap: 9px; display: inline-flex">
+    <div data-layer="Divider" class="Divider" style="flex: 1 1 0; height: 2px; position: relative; background: #172124; border-radius: 24px"></div>
+  </div>
+  <div data-layer="User-Dropdown" data-flag-icon="false" data-icon="true" data-mode="Default" data-state="Default" class="UserDropdown" style="width: 240px; height: 36px; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 10px; display: inline-flex">
+    <div data-svg-wrapper data-layer="User" class="User" style="position: relative">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12.6667 14V12.6667C12.6667 11.9594 12.3857 11.2811 11.8856 10.781C11.3855 10.281 10.7072 10 10 10H6C5.29275 10 4.61447 10.281 4.11438 10.781C3.61428 11.2811 3.33333 11.9594 3.33333 12.6667V14M10.6667 4.66667C10.6667 6.13943 9.47275 7.33333 7.99999 7.33333C6.52724 7.33333 5.33333 6.13943 5.33333 4.66667C5.33333 3.19391 6.52724 2 7.99999 2C9.47275 2 10.6667 3.19391 10.6667 4.66667Z" stroke="var(--Neutral-48, #637A80)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div data-layer="Value" class="Value" style="flex: 1 1 0; color: var(--Neutral-96, #BDEAF5); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">user1@gmail.com</div>
+    <div data-svg-wrapper data-layer="Arrow Down" class="ArrowDown" style="position: relative">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 6L8 10L12 6" stroke="var(--Neutral-36, #4C5E63)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div data-layer="Frame 2" class="Frame2" style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 5px; display: flex">
+    <div data-layer="Navigation" data-icon="true" data-mode="Default" data-state="Default" class="Navigation" style="width: 240px; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 9px; display: inline-flex">
+      <div data-svg-wrapper data-layer="Home" class="Home" style="position: relative">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 14V8.66667C10 8.48985 9.92976 8.32029 9.80474 8.19526C9.67971 8.07024 9.51014 8 9.33333 8H6.66667C6.48986 8 6.32029 8.07024 6.19526 8.19526C6.07024 8.32029 6 8.48985 6 8.66667V14M2 6.66667C1.99995 6.47271 2.04222 6.28108 2.12386 6.10514C2.20549 5.92921 2.32453 5.7732 2.47267 5.648L7.13933 1.64867C7.37999 1.44527 7.6849 1.33368 8 1.33368C8.3151 1.33368 8.62001 1.44527 8.86067 1.64867L13.5273 5.648C13.6755 5.7732 13.7945 5.92921 13.8761 6.10514C13.9578 6.28108 14 6.47271 14 6.66667V12.6667C14 13.0203 13.8595 13.3594 13.6095 13.6095C13.3594 13.8595 13.0203 14 12.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V6.66667Z" stroke="var(--Neutral-64, #819FA7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div data-layer="Label" class="Label" style="flex: 1 1 0; color: var(--Neutral-64, #819FA7); font-size: 14px; font-family: Inter Display; font-weight: 500; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Главная</div>
+    </div>
+    <div data-layer="Navigation" data-icon="true" data-mode="Default" data-state="Default" class="Navigation" style="width: 240px; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 9px; display: inline-flex">
+      <div data-svg-wrapper data-layer="Crypto" class="Crypto" style="position: relative">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7.84466 12.726C11.1273 13.3047 11.938 8.70933 8.65533 8.13M7.84466 12.726L3.90666 12.0313M7.84466 12.726L7.614 14.0393M6.02933 7.66733L8.656 8.13C11.9387 8.70933 12.7493 4.11333 9.466 3.53466L5.52666 2.84M9.46533 3.53466L9.69733 2.22133M4.98666 13.576L7.07066 1.758" stroke="var(--Neutral-64, #819FA7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div data-layer="Label" class="Label" style="flex: 1 1 0; color: var(--Neutral-64, #819FA7); font-size: 14px; font-family: Inter Display; font-weight: 500; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Акции и пары</div>
+    </div>
+    <div data-layer="Navigation" data-icon="true" data-mode="Default" data-state="Default" class="Navigation" style="width: 240px; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 9px; display: inline-flex">
+      <div data-svg-wrapper data-layer="Socials" class="Socials" style="position: relative">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10.6667 14V12.6667C10.6667 11.9594 10.3857 11.2811 9.88561 10.781C9.38552 10.281 8.70724 10 8 10H4C3.29275 10 2.61447 10.281 2.11438 10.781C1.61428 11.2811 1.33333 11.9594 1.33333 12.6667V14M14.6667 14V12.6667C14.6662 12.0758 14.4696 11.5018 14.1076 11.0349C13.7456 10.5679 13.2387 10.2344 12.6667 10.0867M10.6667 2.08667C11.2403 2.23353 11.7487 2.56713 12.1118 3.03487C12.4748 3.50261 12.6719 4.07789 12.6719 4.67C12.6719 5.26211 12.4748 5.83739 12.1118 6.30513C11.7487 6.77287 11.2403 7.10647 10.6667 7.25333M8.66666 4.66667C8.66666 6.13943 7.47275 7.33333 5.99999 7.33333C4.52724 7.33333 3.33333 6.13943 3.33333 4.66667C3.33333 3.19391 4.52724 2 5.99999 2C7.47275 2 8.66666 3.19391 8.66666 4.66667Z" stroke="var(--Neutral-64, #819FA7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div data-layer="Label" class="Label" style="flex: 1 1 0; color: var(--Neutral-64, #819FA7); font-size: 14px; font-family: Inter Display; font-weight: 500; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Пользователи</div>
+    </div>
+    <div data-layer="Navigation" data-icon="true" data-mode="Default" data-state="Default" class="Navigation" style="width: 240px; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 9px; display: inline-flex">
+      <div data-svg-wrapper data-layer="Headphones" class="Headphones" style="position: relative">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 7.33334H4C4.35362 7.33334 4.69276 7.47382 4.94281 7.72387C5.19286 7.97392 5.33333 8.31305 5.33333 8.66668V10.6667C5.33333 11.0203 5.19286 11.3594 4.94281 11.6095C4.69276 11.8595 4.35362 12 4 12H3.33333C2.97971 12 2.64057 11.8595 2.39052 11.6095C2.14048 11.3594 2 11.0203 2 10.6667V7.33334ZM2 7.33334C2 6.54541 2.15519 5.7652 2.45672 5.03724C2.75825 4.30929 3.20021 3.64785 3.75736 3.0907C4.31451 2.53355 4.97595 2.09159 5.7039 1.79007C6.43185 1.48854 7.21207 1.33334 8 1.33334C8.78793 1.33334 9.56815 1.48854 10.2961 1.79007C11.0241 2.09159 11.6855 2.53355 12.2426 3.0907C12.7998 3.64785 13.2417 4.30929 13.5433 5.03724C13.8448 5.7652 14 6.54541 14 7.33334M14 7.33334V10.6667M14 7.33334H12C11.6464 7.33334 11.3072 7.47382 11.0572 7.72387C10.8071 7.97392 10.6667 8.31305 10.6667 8.66668V10.6667C10.6667 11.0203 10.8071 11.3594 11.0572 11.6095C11.3072 11.8595 11.6464 12 12 12H12.6667C13.0203 12 13.3594 11.8595 13.6095 11.6095C13.8595 11.3594 14 11.0203 14 10.6667M14 10.6667V12C14 12.7073 13.719 13.3855 13.219 13.8856C12.7189 14.3857 12.0406 14.6667 11.3333 14.6667H8" stroke="var(--Neutral-64, #819FA7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div data-layer="Label" class="Label" style="flex: 1 1 0; color: var(--Neutral-64, #819FA7); font-size: 14px; font-family: Inter Display; font-weight: 500; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Поддержка</div>
+    </div>
+    <div data-layer="Navigation" data-icon="true" data-mode="Default" data-state="Default" class="Navigation" style="width: 240px; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 9px; display: inline-flex">
+      <div data-svg-wrapper data-layer="Withdraw" class="Withdraw" style="position: relative">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_1599_32047)">
+        <path d="M7.33333 10H8.66666C9.02028 10 9.35942 9.85953 9.60947 9.60949C9.85952 9.35944 10 9.0203 10 8.66668C10 8.31305 9.85952 7.97392 9.60947 7.72387C9.35942 7.47382 9.02028 7.33334 8.66666 7.33334H6.66666C6.26666 7.33334 5.93333 7.46668 5.73333 7.73334L1.99999 11.3333M4.66666 14L5.73333 13.0667C5.93333 12.8 6.26666 12.6667 6.66666 12.6667H9.33333C10.0667 12.6667 10.7333 12.4 11.2 11.8667L14.2667 8.93334C14.5239 8.69023 14.6741 8.35487 14.6841 8.00106C14.6941 7.64724 14.5631 7.30394 14.32 7.04668C14.0769 6.78942 13.7415 6.63927 13.3877 6.62927C13.0339 6.61927 12.6906 6.75023 12.4333 6.99334L9.63333 9.59334M1.33333 10.6667L5.33333 14.6667M12.6 6.00001C12.6 7.06776 11.7344 7.93334 10.6667 7.93334C9.59891 7.93334 8.73333 7.06776 8.73333 6.00001C8.73333 4.93226 9.59891 4.06668 10.6667 4.06668C11.7344 4.06668 12.6 4.93226 12.6 6.00001ZM6 3.33334C6 4.43791 5.10456 5.33334 3.99999 5.33334C2.89543 5.33334 1.99999 4.43791 1.99999 3.33334C1.99999 2.22877 2.89543 1.33334 3.99999 1.33334C5.10456 1.33334 6 2.22877 6 3.33334Z" stroke="var(--Neutral-64, #819FA7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <defs>
+        <clipPath id="clip0_1599_32047">
+        <rect width="16" height="16" fill="white"/>
+        </clipPath>
+        </defs>
+        </svg>
+      </div>
+      <div data-layer="Label" class="Label" style="flex: 1 1 0; color: var(--Neutral-64, #819FA7); font-size: 14px; font-family: Inter Display; font-weight: 500; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Выводы</div>
+    </div>
+    <div data-layer="Navigation" data-icon="true" data-mode="Default" data-state="Default" class="Navigation" style="width: 240px; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 9px; display: inline-flex">
+      <div data-svg-wrapper data-layer="Checkmark" class="Checkmark" style="position: relative">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_1599_32201)">
+        <path d="M6.00001 7.99999L7.33334 9.33333L10 6.66666M2.56667 5.74666C2.46937 5.30835 2.48431 4.85256 2.61011 4.42155C2.73591 3.99055 2.9685 3.59829 3.28632 3.28114C3.60413 2.96399 3.99688 2.73222 4.42814 2.60732C4.85941 2.48242 5.31523 2.46844 5.75334 2.56666C5.99448 2.18953 6.32668 1.87917 6.71931 1.66418C7.11194 1.4492 7.55237 1.33652 8.00001 1.33652C8.44764 1.33652 8.88807 1.4492 9.28071 1.66418C9.67334 1.87917 10.0055 2.18953 10.2467 2.56666C10.6855 2.46801 11.1421 2.48193 11.574 2.60714C12.006 2.73234 12.3992 2.96475 12.7172 3.28276C13.0352 3.60077 13.2677 3.99404 13.3929 4.426C13.5181 4.85795 13.532 5.31455 13.4333 5.75333C13.8105 5.99447 14.1208 6.32666 14.3358 6.71929C14.5508 7.11193 14.6635 7.55236 14.6635 7.99999C14.6635 8.44763 14.5508 8.88806 14.3358 9.28069C14.1208 9.67333 13.8105 10.0055 13.4333 10.2467C13.5316 10.6848 13.5176 11.1406 13.3927 11.5719C13.2678 12.0031 13.036 12.3959 12.7189 12.7137C12.4017 13.0315 12.0094 13.2641 11.5784 13.3899C11.1474 13.5157 10.6917 13.5306 10.2533 13.4333C10.0125 13.8119 9.68006 14.1236 9.28676 14.3395C8.89345 14.5555 8.45202 14.6687 8.00334 14.6687C7.55465 14.6687 7.11322 14.5555 6.71992 14.3395C6.32662 14.1236 5.99417 13.8119 5.75334 13.4333C5.31523 13.5316 4.85941 13.5176 4.42814 13.3927C3.99688 13.2678 3.60413 13.036 3.28632 12.7188C2.9685 12.4017 2.73591 12.0094 2.61011 11.5784C2.48431 11.1474 2.46937 10.6916 2.56667 10.2533C2.18664 10.0128 1.87362 9.68011 1.65671 9.28614C1.4398 8.89216 1.32605 8.44973 1.32605 7.99999C1.32605 7.55026 1.4398 7.10782 1.65671 6.71385C1.87362 6.31988 2.18664 5.98717 2.56667 5.74666Z" stroke="var(--Neutral-64, #819FA7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <defs>
+        <clipPath id="clip0_1599_32201">
+        <rect width="16" height="16" fill="white"/>
+        </clipPath>
+        </defs>
+        </svg>
+      </div>
+      <div data-layer="Label" class="Label" style="flex: 1 1 0; color: var(--Neutral-64, #819FA7); font-size: 14px; font-family: Inter Display; font-weight: 500; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Know Your Customer</div>
+    </div>
+    <div data-layer="Navigation" data-icon="true" data-mode="Default" data-state="Default" class="Navigation" style="width: 240px; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 9px; display: inline-flex">
+      <div data-svg-wrapper data-layer="Trophy" class="Trophy" style="position: relative">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_1599_32204)">
+        <path d="M3.99999 6.00001H2.99999C2.55797 6.00001 2.13404 5.82442 1.82148 5.51185C1.50892 5.19929 1.33333 4.77537 1.33333 4.33334C1.33333 3.89132 1.50892 3.46739 1.82148 3.15483C2.13404 2.84227 2.55797 2.66668 2.99999 2.66668H3.99999M3.99999 6.00001L4 1.33334H12V6.00001M3.99999 6.00001C3.99999 7.06088 4.42142 8.07829 5.17157 8.82844C5.92171 9.57858 6.93913 10 7.99999 10C9.06086 10 10.0783 9.57858 10.8284 8.82844C11.5786 8.07829 12 7.06088 12 6.00001M12 6.00001H13C13.442 6.00001 13.8659 5.82442 14.1785 5.51185C14.4911 5.19929 14.6667 4.77537 14.6667 4.33334C14.6667 3.89132 14.4911 3.46739 14.1785 3.15483C13.8659 2.84227 13.442 2.66668 13 2.66668H12M2.66666 14.6667H13.3333M6.66666 9.77334V11.3333C6.66666 11.7 6.35333 11.9867 6.01999 12.14C5.23333 12.5 4.66666 13.4933 4.66666 14.6667M9.33333 9.77334V11.3333C9.33333 11.7 9.64666 11.9867 9.98 12.14C10.7667 12.5 11.3333 13.4933 11.3333 14.6667" stroke="var(--Neutral-64, #819FA7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <defs>
+        <clipPath id="clip0_1599_32204">
+        <rect width="16" height="16" fill="white"/>
+        </clipPath>
+        </defs>
+        </svg>
+      </div>
+      <div data-layer="Label" class="Label" style="flex: 1 1 0; color: var(--Neutral-64, #819FA7); font-size: 14px; font-family: Inter Display; font-weight: 500; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Турниры и конкурсы</div>
+    </div>
+    <div data-layer="Navigation" data-icon="true" data-mode="Default" data-state="Default" class="Navigation" style="width: 240px; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 9px; display: inline-flex">
+      <div data-svg-wrapper data-layer="News" class="News" style="position: relative">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_1599_32207)">
+        <path d="M2.66666 14.6667H13.3333C13.6869 14.6667 14.0261 14.5262 14.2761 14.2761C14.5262 14.0261 14.6667 13.6869 14.6667 13.3333V2.66666C14.6667 2.31304 14.5262 1.9739 14.2761 1.72385C14.0261 1.4738 13.6869 1.33333 13.3333 1.33333H5.33333C4.97971 1.33333 4.64057 1.4738 4.39052 1.72385C4.14047 1.9739 3.99999 2.31304 3.99999 2.66666V13.3333C3.99999 13.6869 3.85952 14.0261 3.60947 14.2761C3.35942 14.5262 3.02028 14.6667 2.66666 14.6667ZM2.66666 14.6667C2.31304 14.6667 1.9739 14.5262 1.72385 14.2761C1.4738 14.0261 1.33333 13.6869 1.33333 13.3333V7.33333C1.33333 6.59999 1.93333 5.99999 2.66666 5.99999H3.99999M12 9.33333H6.66666M9.99999 12H6.66666M6.66666 3.99999H12V6.66666H6.66666V3.99999Z" stroke="var(--Neutral-64, #819FA7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <defs>
+        <clipPath id="clip0_1599_32207">
+        <rect width="16" height="16" fill="white"/>
+        </clipPath>
+        </defs>
+        </svg>
+      </div>
+      <div data-layer="Label" class="Label" style="flex: 1 1 0; color: var(--Neutral-64, #819FA7); font-size: 14px; font-family: Inter Display; font-weight: 500; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Новости</div>
+    </div>
+  </div>
+  <div data-layer="Frame 4" class="Frame4" style="align-self: stretch; padding: 9px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: flex">
+    <div data-layer="ProTradeOption ©2025" class="Protradeoption2025" style="align-self: stretch; height: 13px; color: var(--Neutral-48, #637A80); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">ProTradeOption ©2025</div>
+  </div>
+</div>

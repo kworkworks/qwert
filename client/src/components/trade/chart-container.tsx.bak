@@ -1,0 +1,65 @@
+import React, { useState, useEffect } from 'react';
+import { useTradeStore } from '@/store/trade-store';
+import { Database, LineChart, Layers } from 'lucide-react';
+import TradingOptions from './trading-options';
+import { ChartTimeframe } from '@/lib/types';
+import LightweightChart from './lightweight-chart';
+
+export default function ChartContainer() {
+  const { selectedAsset, activeTimeframe, setTimeframe, chartData } = useTradeStore();
+  const timeframes: ChartTimeframe[] = ["1m", "5m", "15m", "1h", "1d"];
+  
+  return (
+    <div className="col-span-12 bg-[#172124] rounded-none overflow-hidden h-[calc(100vh-4rem)] landscape:h-[calc(100vh-2.75rem)] md:h-[calc(100vh-5rem)] lg:h-[calc(100vh-5rem)] iphone6:h-[calc(100vh-2.5rem)] w-full flex flex-col">
+      {/* Chart Header как тонкая полоса сверху */}
+      <div className="py-1 landscape:py-0.25 xxs:py-0.25 iphone6:py-0 md:py-2 px-2 md:px-3 border-b border-[#252F33] flex flex-col landscape:flex-row landscape:items-center xxs:flex-row xxs:items-center md:flex-row md:items-center justify-between bg-[#080A0B]">
+        <div className="flex items-center justify-between md:space-x-4 mb-1 md:mb-0 xxs:mb-0">
+          <div className="flex items-center space-x-2 xxs:space-x-1">
+            <span className="font-medium text-sm md:text-base xxs:text-xs iphone6:text-[10px]">{selectedAsset?.symbol}</span>
+            <svg width="10" height="10" className="md:w-3 md:h-3 xxs:w-2 xxs:h-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 9L12 16L5 9" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          
+          <div className="flex items-center space-x-1">
+            {selectedAsset && (
+              <>
+                <span className={`text-xs md:text-sm xxs:text-[10px] iphone6:text-[8px] font-semibold ${selectedAsset.priceChange >= 0 ? 'text-[#36DE9A]' : 'text-[#FF5C5C]'}`}>
+                  {selectedAsset.currentPrice.toFixed(4)}
+                </span>
+                <span className={`${selectedAsset.priceChange >= 0 ? 'text-[#36DE9A]' : 'text-[#FF5C5C]'} text-[0.65rem] xxs:text-[8px] iphone6:text-[6px]`}>
+                  {selectedAsset.priceChange >= 0 ? '+' : ''}
+                  {selectedAsset.priceChange.toFixed(2)} ({selectedAsset.priceChangePercent.toFixed(1)}%)
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+        
+        <div className="flex items-center space-x-1 xxs:space-x-0.5 overflow-x-auto hide-scrollbar">
+          {timeframes.map((tf) => (
+            <button 
+              key={tf}
+              onClick={() => setTimeframe(tf)}
+              className={`px-1.5 md:px-2 xxs:px-1 iphone6:px-0.5 py-0.5 md:py-1 xxs:py-0.25 text-[10px] md:text-xs xxs:text-[8px] iphone6:text-[6px] rounded-md md:rounded-lg whitespace-nowrap ${
+                activeTimeframe === tf ? 'bg-[#36DE9A] bg-opacity-20 text-[#36DE9A]' : 'bg-[#252F33] hover:bg-[#384145]'
+              }`}
+            >
+              {tf}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Lightweight Charts Component - более качественный график с профессиональным терминалом */}
+      <div className="relative flex-grow">
+        <LightweightChart timeframe={activeTimeframe} />
+        
+        {/* Компонент TradingOptions - расположен посередине внизу */}
+        <div className="absolute bottom-8 landscape:bottom-2 xxs:bottom-1 left-1/2 transform -translate-x-1/2 z-10">
+          <TradingOptions />
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,1388 @@
+import crypto from 'crypto';
+import { db, sqlRaw } from './db';
+import { nowPaymentsTransactions, NOWPAYMENTS_STATUSES } from '../shared/schema';
+import { eq } from 'drizzle-orm';
+import { storage } from './storage';
+import { UserService } from './user-service';
+
+// Интерфейс для типизации минимальных сумм криптовалют
+interface CryptoMinAmount {
+  currency: string;
+  min_amount: number;
+  name: string;
+  icon?: string;
+  time?: string; // Время транзакции
+}
+
+// Интерфейс для типизации курсов обмена
+interface ExchangeRate {
+  from_currency: string;
+  to_currency: string;
+  rate: number;
+}
+
+// Интерфейс для типизации запроса на вывод средств
+interface WithdrawalRequest {
+  userId: number;
+  amount: number;
+  currency: string;
+  address: string;
+  description?: string;
+}
+
+// Интерфейс для типизации результата вывода средств
+interface WithdrawalResult {
+  id: string;
+  status: string;
+  amount: number;
+  currency: string;
+  address: string;
+  hash?: string;
+  createdAt: string;
+  estimatedTime?: string;
+  networkFee?: number;
+}
+
+/**
+ * Сервис для работы с платежами через NOWPayments
+ */
+export class NOWPaymentsService {
+  /**
+   * Базовый URL для API NOWPayments
+   * @private
+   */
+  private static baseUrl = 'https://api.nowpayments.io/v1';
+
+  /**
+   * API ключ для NOWPayments
+   * @private
+   */
+  private static _apiKey = '';
+
+  /**
+   * Public ключ для NOWPayments
+   * @private
+   */
+  private static _publicKey = '';
+
+  /**
+   * IPN ключ для проверки вебхуков
+   * @private
+   */
+  private static _ipnSecretKey = '';
+
+  /**
+   * Геттер для API ключа
+   * @private
+   */
+  private static get apiKey() {
+    if (!this._apiKey) {
+      this._apiKey = process.env.NOWPAYMENTS_API_KEY || '';
+      if (!this._apiKey) {
+        console.error('NOWPAYMENTS_API_KEY не установлен в переменных окружения');
+      }
+    }
+    return this._apiKey;
+  }
+
+  /**
+   * Геттер для Public ключа
+   * @private
+   */
+  private static get publicKey() {
+    if (!this._publicKey) {
+      this._publicKey = process.env.NOWPAYMENTS_PUBLIC_KEY || '';
+      if (!this._publicKey) {
+        console.error('NOWPAYMENTS_PUBLIC_KEY не установлен в переменных окружения');
+      }
+    }
+    return this._publicKey;
+  }
+
+  /**
+   * Геттер для IPN Secret ключа
+   * @private
+   */
+  private static get ipnSecretKey() {
+    if (!this._ipnSecretKey) {
+      this._ipnSecretKey = process.env.NOWPAYMENTS_IPN_SECRET_KEY || '';
+      if (!this._ipnSecretKey) {
+        console.error('NOWPAYMENTS_IPN_SECRET_KEY не установлен в переменных окружения');
+      }
+    }
+    return this._ipnSecretKey;
+  }
+
+  /**
+   * Получает список доступных криптовалют
+   * @returns Массив доступных криптовалют или null в случае ошибки
+   */
+  static async getAvailableCurrencies(): Promise<any[] | null> {
+    try {
+      const response = await fetch(`${this.baseUrl}/currencies`, {
+        method: 'GET',
+        headers: {
+          'x-api-key': this.apiKey,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      if (!response.ok) {
+        console.error('Ошибка при получении списка валют:', await response.text());
+        return null;
+      }
+
+      const data = await response.json();
+      return data.currencies || [];
+    } catch (error) {
+      console.error('Ошибка при запросе списка валют:', error);
+      return null;
+    }
+  }
+
+  /**
+   * Создает новый платеж через NOWPayments
+   * @param userId ID пользователя
+   * @param amount Сумма платежа в USD
+   * @param currency Валюта (по умолчанию BTC)
+   * @returns Данные для оплаты или null в случае ошибки
+   */
+  static async createPayment(
+    userId: number,
+    amount: number,
+    currency: string = 'BTC'
+  ): Promise<any | null> {
+    try {
+      // Защита от пустых или некорректных значений
+      if (!currency || typeof currency !== 'string') {
+        console.error('Некорректная валюта для платежа:', currency);
+        currency = 'BTC';
+      }
+      
+      // Генерируем уникальный ID для заказа
+      const orderNumber = `ORDER-${Date.now()}-${userId}-${Math.floor(Math.random() * 1000)}`;
+      
+      // Подготавливаем валюту - приводим к формату NOWPayments
+      let payCurrency = currency.toLowerCase();
+      
+      // Обработка специальных случаев с подчеркиваниями (usdt_erc20, usdt_trc20, и т.д.)
+      if (payCurrency.includes('_')) {
+        // Удаляем все подчеркивания и объединяем в одно слово
+        payCurrency = payCurrency.replace(/_/g, '');
+        console.log(`Преобразована валюта: ${currency} -> ${payCurrency}`);
+      }
+      
+      // Выводим данные для отладки
+      console.log(`Создание платежа: userId=${userId}, amount=${amount}, currency=${currency}, payCurrency=${payCurrency}`);
+      
+      // Создаем запрос к API NOWPayments
+      const response = await fetch(`${this.baseUrl}/payment`, {
+        method: 'POST',
+        headers: {
+          'x-api-key': this.apiKey,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          price_amount: amount, 
+          price_currency: 'USD',
+          pay_currency: payCurrency,
+          order_id: orderNumber,
+          order_description: `Пополнение баланса пользователя ${userId}`,
+          ipn_callback_url: `${process.env.APP_URL || 'https://yourwebsite.com'}/api/payments/nowpayments/webhook`,
+          success_url: `${process.env.APP_URL || 'https://yourwebsite.com'}/finances?success=1&payment_id=${orderNumber}`,
+          cancel_url: `${process.env.APP_URL || 'https://yourwebsite.com'}/finances?cancel=1`
+        })
+      });
+
+      if (!response.ok) {
+        console.error('Ошибка при создании платежа:', await response.text());
+        return null;
+      }
+
+      const data = await response.json();
+      
+      // Сохраняем информацию о платеже в базу данных
+      try {
+        // Для отладки: выводим данные, которые получаем от API
+        console.log('Данные платежа от NOWPayments:', JSON.stringify(data, null, 2));
+
+        // Проверяем существование таблицы
+        const tableCheck = await sqlRaw(
+          `SELECT EXISTS (
+            SELECT FROM information_schema.tables 
+            WHERE table_schema = 'public' 
+            AND table_name = 'nowpayments_transactions'
+          )`
+        );
+        
+        const tableExists = tableCheck.rows && tableCheck.rows[0] && tableCheck.rows[0].exists;
+        
+        if (tableExists) {
+          try {
+            // Выполняем запрос SQL напрямую для обхода несоответствия схемы
+            // Оборачиваем имена столбцов и таблицы в двойные кавычки
+            const query = `
+              INSERT INTO "nowpayments_transactions" 
+              ("user_id", "payment_id", "order_id", "pay_amount", "pay_currency", "purchase_amount", 
+              "purchase_currency", "payment_status", "payment_address", "payment_url", 
+              "ipn_callback_url", "success_url", "cancel_url", "created_at", "updated_at") 
+              VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, NOW(), NOW())
+            `;
+            
+            const values = [
+              userId,
+              data.payment_id,
+              orderNumber,
+              data.pay_amount || '0',
+              payCurrency,
+              amount.toString(),
+              'USD',
+              data.payment_status || 'waiting',
+              data.pay_address || '',
+              data.invoice_url || '',
+              `${process.env.APP_URL || 'https://yourwebsite.com'}/api/payments/nowpayments/webhook`,
+              `${process.env.APP_URL || 'https://yourwebsite.com'}/finances?success=1&payment_id=${orderNumber}`,
+              `${process.env.APP_URL || 'https://yourwebsite.com'}/finances?cancel=1`
+            ];
+            
+            console.log('SQL query:', query);
+            console.log('Values:', JSON.stringify(values));
+            
+            await sqlRaw(query, values);
+          } catch (dbError) {
+            console.error('Ошибка при выполнении SQL запроса:', dbError);
+          }
+        } else {
+          console.error('Таблица nowpayments_transactions не существует');
+        }
+      } catch (error) {
+        console.error('Ошибка при сохранении данных о платеже:', error);
+        // Продолжаем выполнение, так как платеж уже создан в NOWPayments
+      }
+
+      return data;
+    } catch (error) {
+      console.error('Ошибка при создании платежа:', error);
+      return null;
+    }
+  }
+
+  /**
+   * Обрабатывает вебхук от NOWPayments
+   * @param payload Данные вебхука
+   * @param signature Подпись из заголовка
+   * @returns Успешность обработки
+   */
+  static async processWebhook(
+    payload: any,
+    signature: string
+  ): Promise<boolean> {
+    try {
+      // Проверка подлинности вебхука
+      if (!this.validateSignature(payload, signature)) {
+        console.error('Недействительная подпись вебхука');
+        return false;
+      }
+
+      // Получаем информацию о платеже
+      const paymentId = payload.payment_id;
+      const status = payload.payment_status;
+      const orderId = payload.order_id;
+      const payAmount = parseFloat(payload.pay_amount) || 0;
+      const purchaseAmount = parseFloat(payload.price_amount) || 0;
+
+      // Выводим данные вебхука для отладки
+      console.log('Данные вебхука NOWPayments:', JSON.stringify(payload, null, 2));
+
+      // Находим платеж в базе данных с помощью SQL-запроса
+      const paymentResult = await sqlRaw(
+        `SELECT * FROM "nowpayments_transactions" WHERE "payment_id" = $1 LIMIT 1`,
+        [paymentId]
+      );
+
+      let payment;
+      let userId;
+
+      if (!paymentResult.rows || paymentResult.rows.length === 0) {
+        // Если платеж не найден по payment_id, попробуем найти по order_id
+        console.log(`Платеж с ID ${paymentId} не найден, попытка поиска по order_id: ${orderId}`);
+        
+        if (orderId) {
+          const orderResult = await sqlRaw(
+            `SELECT * FROM "nowpayments_transactions" WHERE "order_id" = $1 LIMIT 1`,
+            [orderId]
+          );
+
+          if (orderResult.rows && orderResult.rows.length > 0) {
+            payment = orderResult.rows[0];
+            userId = payment.user_id;
+            
+            // Обновляем запись с payment_id
+            await sqlRaw(
+              `UPDATE "nowpayments_transactions" SET "payment_id" = $1, "payment_status" = $2, "updated_at" = NOW() WHERE "order_id" = $3`,
+              [paymentId, status, orderId]
+            );
+            console.log(`Найден и обновлен платеж с order_id ${orderId}`);
+          } else {
+            console.error(`Платеж не найден ни по payment_id, ни по order_id`);
+            
+            // Пробуем извлечь userId из orderId, если он в формате ORDER-timestamp-userId-random
+            if (orderId && orderId.startsWith('ORDER-')) {
+              const parts = orderId.split('-');
+              if (parts.length >= 3) {
+                const possibleUserId = parseInt(parts[2]);
+                if (!isNaN(possibleUserId)) {
+                  userId = possibleUserId;
+                  console.log(`Извлечен userId=${userId} из orderId=${orderId}`);
+                }
+              }
+            }
+            
+            if (!userId) {
+              console.error('Не удалось определить пользователя для платежа');
+              return false;
+            }
+          }
+        } else {
+          console.error('Отсутствует orderId в данных вебхука');
+          return false;
+        }
+      } else {
+        payment = paymentResult.rows[0];
+        userId = payment.user_id;
+        
+        // Обновляем статус платежа
+        await sqlRaw(
+          `UPDATE "nowpayments_transactions" SET "payment_status" = $1, "updated_at" = NOW() WHERE "payment_id" = $2`,
+          [status, paymentId]
+        );
+      }
+
+      // Теперь обрабатываем завершенные платежи
+      const completedStatuses = ['finished', 'confirmed', 'complete', 'partially_paid'];
+      
+      if (completedStatuses.includes(status.toLowerCase())) {
+        console.log(`Обработка успешного платежа: userId=${userId}, сумма=${purchaseAmount}`);
+        
+        // Используем сумму из вебхука, если она есть, иначе из БД
+        let amount = purchaseAmount;
+        if (!amount && payment && payment.purchase_amount) {
+          amount = parseFloat(payment.purchase_amount);
+        }
+        
+        if (amount > 0 && userId) {
+          const success = await this.processSuccessfulPayment(userId, amount);
+          if (success) {
+            console.log(`Баланс пользователя ${userId} успешно пополнен на ${amount} USD`);
+          } else {
+            console.error(`Ошибка при пополнении баланса пользователя ${userId}`);
+          }
+        } else {
+          console.error(`Невалидная сумма (${amount}) или ID пользователя (${userId})`);
+        }
+      } else {
+        console.log(`Платеж в статусе "${status}", ожидаем завершения`);
+      }
+
+      return true;
+    } catch (error) {
+      console.error('Ошибка при обработке вебхука:', error);
+      return false;
+    }
+  }
+
+  /**
+   * Получает статус платежа
+   * @param paymentId ID платежа
+   * @returns Статус платежа или null в случае ошибки
+   */
+  static async getPaymentStatus(paymentId: string): Promise<string | null> {
+    try {
+      // Для обработки ID платежа в нашей системе (ORDER-...)
+      if (paymentId.startsWith('ORDER-')) {
+        // Ищем платеж по order_id вместо payment_id
+        const result = await sqlRaw(
+          `SELECT "payment_status" FROM "nowpayments_transactions" WHERE "order_id" = $1 LIMIT 1`,
+          [paymentId]
+        );
+        
+        if (result.rows && result.rows.length > 0) {
+          return result.rows[0].payment_status || null;
+        }
+        
+        console.error(`Платеж с ORDER ID ${paymentId} не найден в базе данных`);
+        return 'waiting';
+      }
+      
+      // Для payment_id из NOWPayments
+      const response = await fetch(`${this.baseUrl}/payment/${paymentId}`, {
+        method: 'GET',
+        headers: {
+          'x-api-key': this.apiKey,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      if (!response.ok) {
+        console.error('Ошибка при получении статуса платежа:', await response.text());
+        
+        // Если не можем получить данные с API, ищем в базе
+        const result = await sqlRaw(
+          `SELECT "payment_status" FROM "nowpayments_transactions" WHERE "payment_id" = $1 LIMIT 1`,
+          [paymentId]
+        );
+        
+        if (result.rows && result.rows.length > 0) {
+          return result.rows[0].payment_status || null;
+        }
+        
+        return null;
+      }
+
+      const data = await response.json();
+      
+      // Обновляем статус в базе данных
+      await sqlRaw(
+        `UPDATE "nowpayments_transactions" SET "payment_status" = $1, "updated_at" = NOW() WHERE "payment_id" = $2`,
+        [data.payment_status || 'waiting', paymentId]
+      );
+      
+      return data.payment_status || null;
+    } catch (error) {
+      console.error('Ошибка при запросе статуса платежа:', error);
+      return null;
+    }
+  }
+
+  /**
+   * Получает все платежи пользователя
+   * @param userId ID пользователя
+   * @returns Массив платежей
+   */
+  static async getUserPayments(userId: number): Promise<any[]> {
+    try {
+      const result = await sqlRaw(
+        `SELECT * FROM "nowpayments_transactions" WHERE "user_id" = $1 ORDER BY "created_at" DESC`,
+        [userId]
+      );
+      
+      return result.rows || [];
+    } catch (error) {
+      console.error('Ошибка при получении платежей пользователя:', error);
+      return [];
+    }
+  }
+  
+  /**
+   * Получает детали платежа по ID заказа
+   * @param orderId ID заказа (начинается с ORDER-)
+   * @returns Детали платежа или null в случае ошибки
+   */
+  static async getPaymentDetails(orderId: string): Promise<any | null> {
+    try {
+      // Получаем данные из базы данных
+      const result = await sqlRaw(
+        `SELECT * FROM "nowpayments_transactions" WHERE "order_id" = $1 LIMIT 1`,
+        [orderId]
+      );
+
+      if (!result.rows || result.rows.length === 0) {
+        console.error(`Платеж с ID заказа ${orderId} не найден`);
+        return null;
+      }
+      
+      const payment = result.rows[0];
+      
+      // Обновляем статус платежа в реальном времени, если у нас есть payment_id
+      if (payment.payment_id) {
+        try {
+          const status = await this.getPaymentStatus(payment.payment_id ? String(payment.payment_id) : '');
+          if (status && payment.payment_status !== status) {
+            payment.payment_status = status;
+          }
+        } catch (statusError) {
+          console.error('Ошибка при обновлении статуса платежа:', statusError);
+        }
+      }
+
+      // Добавляем вспомогательные данные
+      payment.currency_icon = this.getCurrencyIcon(payment.pay_currency ? String(payment.pay_currency) : '');
+      payment.transaction_url = this.getTransactionUrl(
+        payment.pay_currency ? String(payment.pay_currency) : '',
+        payment.payment_address ? String(payment.payment_address) : ''
+      );
+      payment.status_text = this.getStatusText(payment.payment_status ? String(payment.payment_status) : '');
+      payment.status_color = this.getStatusColor(payment.payment_status ? String(payment.payment_status) : '');
+      payment.formatted_date = new Date(payment.created_at ? payment.created_at : Date.now()).toLocaleString('ru-RU');
+      payment.human_amount = `${payment.purchase_amount || '0'} ${payment.purchase_currency || 'USD'}`;
+
+      return payment;
+    } catch (error) {
+      console.error('Ошибка при получении деталей платежа:', error);
+      return null;
+    }
+  }
+
+  /**
+   * Проверяет подпись вебхука
+   * @param payload Тело вебхука
+   * @param signature Подпись из заголовка
+   * @returns Валидность подписи
+   */
+  private static validateSignature(payload: any, signature: string): boolean {
+    try {
+      const hmac = crypto.createHmac('sha512', this.ipnSecretKey);
+      const computedSignature = hmac.update(JSON.stringify(payload)).digest('hex');
+      return crypto.timingSafeEqual(
+        Buffer.from(computedSignature, 'hex'),
+        Buffer.from(signature, 'hex')
+      );
+    } catch (error) {
+      console.error('Ошибка при проверке подписи:', error);
+      return false;
+    }
+  }
+
+  /**
+   * Получает данные о минимальных суммах для криптовалют
+   * @returns Список криптовалют с минимальными суммами или null в случае ошибки
+   */
+  static async getMinAmounts(): Promise<CryptoMinAmount[] | null> {
+    try {
+      const response = await fetch(`${this.baseUrl}/min-amount`, {
+        method: 'GET',
+        headers: {
+          'x-api-key': this.apiKey,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      if (!response.ok) {
+        console.error('Ошибка при получении минимальных сумм:', await response.text());
+        return null;
+      }
+
+      const data = await response.json();
+      
+      // Преобразуем данные в формат списка криптовалют с минимальными суммами
+      const currencies: CryptoMinAmount[] = [];
+      for (const [currency, details] of Object.entries(data)) {
+        if (typeof details !== 'object' || details === null) continue;
+        const detail = details as any;
+        
+        // Проверка на валидность данных от API
+        if (currency && typeof currency === 'string') {
+          currencies.push({
+            currency: currency,
+            min_amount: parseFloat(detail.min_amount) || 0,
+            name: this.getCryptoNameBySymbol(currency)
+          });
+        }
+      }
+
+      return currencies.sort((a, b) => a.name.localeCompare(b.name));
+    } catch (error) {
+      console.error('Ошибка при получении минимальных сумм:', error);
+      return null;
+    }
+  }
+
+  /**
+   * Получает текущий курс обмена между двумя валютами
+   * @param fromCurrency Исходная валюта (например, USD)
+   * @param toCurrency Целевая валюта (например, BTC)
+   * @returns Курс обмена или null в случае ошибки
+   */
+  static async getExchangeRate(fromCurrency: string, toCurrency: string): Promise<ExchangeRate | null> {
+    try {
+      // Убедимся, что валюты указаны и приведены к нижнему регистру
+      const from = (fromCurrency || 'usd').toLowerCase();
+      const to = (toCurrency || 'btc').toLowerCase();
+      
+      // Если запрашиваем обмен между одинаковыми валютами (например, USD -> USD)
+      if (from === to) {
+        return {
+          from_currency: from,
+          to_currency: to,
+          rate: 1.0  // Курс 1:1
+        };
+      }
+      
+      // Специальная обработка запросов USD -> USDT (все варианты сетей)
+      if (from === 'usd' && (to === 'usdt' || to.startsWith('usdt'))) {
+        return {
+          from_currency: from,
+          to_currency: to,
+          rate: 1.0  // Курс 1:1 для USD -> USDT
+        };
+      }
+      
+      const response = await fetch(`${this.baseUrl}/estimate?amount=1&currency_from=${from}&currency_to=${to}`, {
+        method: 'GET',
+        headers: {
+          'x-api-key': this.apiKey,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      if (!response.ok) {
+        console.error(`Ошибка при получении курса обмена ${from} -> ${to}:`, await response.text());
+        // Если не удалось получить курс, возвращаем приблизительное значение для случаев с USDT 
+        if (from === 'usd' && (to === 'usdt' || to.startsWith('usdt'))) {
+          return {
+            from_currency: from,
+            to_currency: to,
+            rate: 1.0  // Приблизительный курс USD -> USDT
+          };
+        }
+        return null;
+      }
+
+      const data = await response.json();
+      if (!data || !data.estimated_amount) {
+        console.error(`Неверный ответ API для курса ${from} -> ${to}:`, data);
+        return null;
+      }
+      
+      return {
+        from_currency: from,
+        to_currency: to,
+        rate: parseFloat(data.estimated_amount) || 0
+      };
+    } catch (error) {
+      console.error(`Ошибка при получении курса обмена ${fromCurrency} -> ${toCurrency}:`, error);
+      return null;
+    }
+  }
+
+
+
+  /**
+   * Получает URL иконки криптовалюты
+   * @param currency Символ криптовалюты
+   * @returns URL иконки криптовалюты
+   */
+  static getCurrencyIcon(currency: string): string {
+    const symbol = currency.toLowerCase();
+    
+    // Проверяем в популярных криптовалютах
+    const popularCurrency = this.getPopularCryptocurrencies().find(c => c.currency.toLowerCase() === symbol);
+    if (popularCurrency && popularCurrency.icon) {
+      return popularCurrency.icon;
+    }
+    
+    // Для различных сетей USDT
+    if (symbol.startsWith('usdt')) {
+      return 'https://cryptologos.cc/logos/tether-usdt-logo.svg?v=026';
+    }
+    
+    // По умолчанию для неизвестных валют
+    return `https://cryptologos.cc/logos/${symbol}-${symbol}-logo.svg?v=026`;
+  }
+  
+  /**
+   * Получает URL транзакции в блокчейн обозревателе
+   * @param currency Валюта платежа
+   * @param address Адрес платежа
+   * @returns URL для просмотра транзакции
+   */
+  static getTransactionUrl(currency: string, address: string): string {
+    if (!address) return '';
+    
+    const symbol = currency.toLowerCase();
+    
+    // Для биткоина
+    if (symbol === 'btc') {
+      return `https://www.blockchain.com/explorer/addresses/btc/${address}`;
+    }
+    
+    // Для эфира
+    if (symbol === 'eth' || symbol === 'usdterc20') {
+      return `https://etherscan.io/address/${address}`;
+    }
+    
+    // Для TRC20
+    if (symbol === 'trx' || symbol === 'usdttrc20') {
+      return `https://tronscan.org/#/address/${address}`;
+    }
+    
+    // Для BSC
+    if (symbol === 'bnb' || symbol === 'usdtbsc') {
+      return `https://bscscan.com/address/${address}`;
+    }
+    
+    // Для Polygon
+    if (symbol === 'matic' || symbol === 'usdtmatic') {
+      return `https://polygonscan.com/address/${address}`;
+    }
+    
+    // Для Solana
+    if (symbol === 'sol' || symbol === 'usdtsol') {
+      return `https://solscan.io/account/${address}`;
+    }
+    
+    // Для TON
+    if (symbol === 'ton' || symbol === 'usdtton') {
+      return `https://tonscan.org/address/${address}`;
+    }
+    
+    // Для остальных
+    return `https://blockscan.com/address/${address}`;
+  }
+  
+  /**
+   * Создает запрос на вывод средств
+   * @param withdrawalRequest Запрос на вывод средств
+   * @returns Результат вывода средств или null в случае ошибки
+   */
+  static async createWithdrawal(withdrawalRequest: WithdrawalRequest): Promise<WithdrawalResult | null> {
+    try {
+      // Проверяем, есть ли у пользователя достаточно средств
+      const user = await storage.users.findById(withdrawalRequest.userId);
+      if (!user) {
+        console.error(`Пользователь с ID ${withdrawalRequest.userId} не найден`);
+        return null;
+      }
+      
+      // Проверка баланса
+      const balanceInUSD = user.real_balance;
+      if (balanceInUSD < withdrawalRequest.amount) {
+        console.error(`Недостаточно средств для вывода: ${balanceInUSD} USD < ${withdrawalRequest.amount} USD`);
+        throw new Error(`Недостаточно средств на балансе. Ваш баланс: ${balanceInUSD} USD`);
+      }
+      
+      // Проверяем минимальную сумму для вывода
+      const minAmounts = await this.getMinAmounts();
+      const currencyInfo = minAmounts.find(c => c.currency.toLowerCase() === withdrawalRequest.currency.toLowerCase());
+      if (currencyInfo && withdrawalRequest.amount < currencyInfo.min_amount) {
+        console.error(`Сумма вывода меньше минимальной: ${withdrawalRequest.amount} < ${currencyInfo.min_amount} для ${withdrawalRequest.currency}`);
+        return null;
+      }
+      
+      // Получаем текущий курс
+      const rate = await this.getExchangeRate('usd', withdrawalRequest.currency.toLowerCase());
+      if (!rate) {
+        console.error(`Не удалось получить курс обмена для USD -> ${withdrawalRequest.currency}`);
+        return null;
+      }
+      
+      // Вычисляем сумму в криптовалюте
+      const cryptoAmount = withdrawalRequest.amount * rate;
+      
+      // Здесь должен быть вызов API NOWPayments для создания запроса на вывод
+      // В реальности, это будет интеграция с API NOWPayments
+      // Для тестирования мы создаем фиктивный запрос
+      
+      // Создаем запись в базе данных
+      const withdrawalId = await this.saveWithdrawalToDb({
+        userId: withdrawalRequest.userId,
+        amount: withdrawalRequest.amount,
+        cryptoAmount,
+        currency: withdrawalRequest.currency,
+        address: withdrawalRequest.address,
+        description: withdrawalRequest.description || '',
+        status: 'processing'
+      });
+      
+      // Уменьшаем баланс пользователя
+      const newBalance = balanceInUSD - withdrawalRequest.amount;
+      await UserService.updateUserBalance(withdrawalRequest.userId, newBalance);
+      
+      return {
+        id: withdrawalId,
+        status: 'processing',
+        amount: cryptoAmount,
+        currency: withdrawalRequest.currency,
+        address: withdrawalRequest.address,
+        createdAt: new Date().toISOString(),
+        estimatedTime: '30-60 minutes',
+        networkFee: cryptoAmount * 0.005 // Примерная комиссия сети 0.5%
+      };
+    } catch (error) {
+      console.error('Ошибка при создании запроса на вывод:', error);
+      return null;
+    }
+  }
+  
+  /**
+   * Получает статус запроса на вывод средств
+   * @param withdrawalId ID запроса на вывод
+   * @returns Статус запроса на вывод или null в случае ошибки
+   */
+  static async getWithdrawalStatus(withdrawalId: string): Promise<string | null> {
+    try {
+      // Получаем запись из базы данных
+      const withdrawal = await db.query.nowPaymentsTransactions.findFirst({
+        where: eq(nowPaymentsTransactions.id, withdrawalId)
+      });
+      
+      if (!withdrawal) {
+        console.error(`Запрос на вывод с ID ${withdrawalId} не найден`);
+        return null;
+      }
+      
+      return withdrawal.status;
+    } catch (error) {
+      console.error('Ошибка при получении статуса запроса на вывод:', error);
+      return null;
+    }
+  }
+  
+  /**
+   * Сохраняет запрос на вывод в базу данных
+   * @param data Данные запроса на вывод
+   * @returns ID созданного запроса на вывод
+   * @private
+   */
+  private static async saveWithdrawalToDb(data: {
+    userId: number;
+    amount: number;
+    cryptoAmount: number;
+    currency: string;
+    address: string;
+    description: string;
+    status: string;
+  }): Promise<string> {
+    const withdrawalId = `W${Date.now()}`;
+    
+    await db.insert(nowPaymentsTransactions).values({
+      id: withdrawalId,
+      user_id: data.userId,
+      payment_id: withdrawalId,
+      order_id: withdrawalId,
+      payment_status: data.status,
+      pay_address: data.address,
+      price_amount: data.amount,
+      price_currency: 'usd',
+      pay_amount: data.cryptoAmount,
+      pay_currency: data.currency,
+      purchase_id: withdrawalId,
+      outcome_amount: data.cryptoAmount,
+      outcome_currency: data.currency,
+      is_deposit: false,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      description: data.description
+    });
+    
+    return withdrawalId;
+  }
+  
+  /**
+   * Получает текущий курс обмена между валютами
+   * @param fromCurrency Валюта источника
+   * @param toCurrency Целевая валюта
+   * @returns Курс обмена или null в случае ошибки
+   */
+  static async getExchangeRate(fromCurrency: string, toCurrency: string): Promise<number | null> {
+    try {
+      // В реальном API это будет вызов к NOWPayments
+      // Для тестирования возвращаем фиксированные курсы для наиболее распространенных криптовалют
+      const rates: Record<string, number> = {
+        'btc': 0.000034, // 1 USD = 0.000034 BTC
+        'eth': 0.00042,  // 1 USD = 0.00042 ETH
+        'usdt': 1.0,     // 1 USD = 1 USDT
+        'usdc': 1.0,     // 1 USD = 1 USDC
+        'xrp': 1.45,     // 1 USD = 1.45 XRP
+        'sol': 0.067,    // 1 USD = 0.067 SOL
+        'ada': 2.85,     // 1 USD = 2.85 ADA
+        'dot': 0.2,      // 1 USD = 0.2 DOT
+        'doge': 12.5,    // 1 USD = 12.5 DOGE
+        'shib': 90000,   // 1 USD = 90000 SHIB
+        'trx': 19.8,     // 1 USD = 19.8 TRX
+        'matic': 1.75,   // 1 USD = 1.75 MATIC
+        'avax': 0.068,   // 1 USD = 0.068 AVAX
+        'ltc': 0.0093,   // 1 USD = 0.0093 LTC
+        'link': 0.22,    // 1 USD = 0.22 LINK
+        'uni': 0.2,      // 1 USD = 0.2 UNI
+        'ton': 0.365,    // 1 USD = 0.365 TON
+      };
+      
+      // Извлекаем базовую валюту из сложных имен (например, usdttrc20 -> usdt)
+      const baseToSymbol = toCurrency.replace(/erc20|trc20|bsc|matic|sol|ton/gi, '').toLowerCase();
+      
+      if (fromCurrency.toLowerCase() === 'usd' && rates[baseToSymbol]) {
+        return rates[baseToSymbol];
+      }
+      
+      // Для неизвестных валют возвращаем 1:1 для USDT и 0.001 для других
+      if (baseToSymbol.includes('usdt')) {
+        return 1.0;
+      }
+      
+      return 0.001; // Дефолтный курс для неизвестных валют
+    } catch (error) {
+      console.error('Ошибка при получении курса обмена:', error);
+      return null;
+    }
+  }
+
+  /**
+   * Получает человекочитаемый текст статуса платежа
+   * @param status Статус платежа
+   * @returns Текст статуса на русском языке
+   */
+  static getStatusText(status: string): string {
+    switch (status?.toLowerCase()) {
+      case 'waiting':
+        return 'Ожидание оплаты';
+      case 'confirming':
+        return 'Подтверждение';
+      case 'confirmed':
+        return 'Подтверждено';
+      case 'sending':
+        return 'Отправка';
+      case 'partially_paid':
+        return 'Частичная оплата';
+      case 'finished':
+        return 'Завершено';
+      case 'failed':
+        return 'Ошибка';
+      case 'refunded':
+        return 'Возвращено';
+      case 'expired':
+        return 'Истек срок';
+      default:
+        return 'Ожидание';
+    }
+  }
+  
+  /**
+   * Получает цвет для отображения статуса платежа
+   * @param status Статус платежа
+   * @returns HEX код цвета
+   */
+  static getStatusColor(status: string): string {
+    switch (status?.toLowerCase()) {
+      case 'waiting':
+        return '#FFA500'; // оранжевый
+      case 'confirming':
+        return '#1E90FF'; // синий
+      case 'confirmed':
+        return '#32CD32'; // зеленый
+      case 'sending':
+        return '#1E90FF'; // синий
+      case 'partially_paid':
+        return '#FFA500'; // оранжевый
+      case 'finished':
+        return '#32CD32'; // зеленый
+      case 'failed':
+        return '#FF0000'; // красный
+      case 'refunded':
+        return '#A9A9A9'; // серый
+      case 'expired':
+        return '#A9A9A9'; // серый
+      default:
+        return '#808080'; // серый по умолчанию
+    }
+  }
+  
+  /**
+   * Получает название криптовалюты по ее символу
+   * @param symbol Символ криптовалюты
+   * @returns Название криптовалюты
+   */
+  private static getCryptoNameBySymbol(symbol: string | null | undefined): string {
+    // Проверяем, что symbol является строкой и не пустой
+    if (symbol === null || symbol === undefined || symbol === '') {
+      console.warn('Пустой символ криптовалюты при вызове getCryptoNameBySymbol');
+      return 'Неизвестная валюта';
+    }
+    
+    try {
+      // Приводим к строке для уверенности и нормализуем
+      const symbolStr = String(symbol).toLowerCase();
+      console.log(`Получение имени криптовалюты для символа: ${symbol} -> ${symbolStr}`);
+      
+      const cryptoNames: Record<string, string> = {
+      // Основные криптовалюты
+      'btc': 'Bitcoin',
+      'eth': 'Ethereum',
+      'usdt': 'Tether USDT',
+      'usdc': 'USD Coin',
+      'bnb': 'Binance Coin',
+      'xrp': 'Ripple',
+      'sol': 'Solana',
+      'ada': 'Cardano',
+      'doge': 'Dogecoin',
+      'dot': 'Polkadot',
+      'ltc': 'Litecoin',
+      'trx': 'TRON',
+      'dai': 'Dai',
+      'shib': 'Shiba Inu',
+      'matic': 'Polygon',
+      'ton': 'Toncoin',
+      
+      // Популярные альткоины
+      'avax': 'Avalanche',
+      'link': 'Chainlink',
+      'uni': 'Uniswap',
+      'xlm': 'Stellar',
+      'etc': 'Ethereum Classic',
+      'bch': 'Bitcoin Cash',
+      'algo': 'Algorand',
+      'atom': 'Cosmos',
+      'near': 'NEAR Protocol',
+      'vet': 'VeChain',
+      'ftm': 'Fantom',
+      'dash': 'Dash',
+      'zec': 'Zcash',
+      'xmr': 'Monero',
+      'xtz': 'Tezos',
+      'egld': 'Elrond',
+      
+      // USDT в разных сетях
+      'usdterc20': 'USDT ERC20',
+      'usdttrc20': 'USDT TRC20',
+      'usdtbsc': 'USDT BEP20 (BSC)', 
+      'usdtsol': 'USDT SOL',
+      'usdtton': 'USDT TON',
+      'usdtmatic': 'USDT Polygon (MATIC)',
+      'usdtarb': 'USDT Arbitrum',
+      
+      // Для обратной совместимости (старые форматы)
+      'usdt_erc20': 'USDT ERC20',
+      'usdt_trc20': 'USDT TRC20',
+      'usdt_bep20': 'USDT BEP20',
+      'usdt_sol': 'USDT SOL',
+      'usdt_ton': 'USDT TON',
+      
+      // Дополнительные криптовалюты и токены
+      'aave': 'Aave',
+      'apt': 'Aptos',
+      'ar': 'Arweave',
+      'axs': 'Axie Infinity',
+      'babydoge': 'Baby Doge Coin',
+      'bat': 'Basic Attention Token',
+      'btt': 'BitTorrent',
+      'cake': 'PancakeSwap',
+      'chz': 'Chiliz',
+      'comp': 'Compound',
+      'crv': 'Curve DAO Token',
+      'dydx': 'dYdX',
+      'enj': 'Enjin Coin',
+      'fil': 'Filecoin',
+      'flow': 'Flow',
+      'gala': 'Gala',
+      'gmt': 'STEPN',
+      'grt': 'The Graph',
+      'hbar': 'Hedera',
+      'icp': 'Internet Computer',
+      'imx': 'Immutable X',
+      'inj': 'Injective',
+      'kava': 'Kava',
+      'kcs': 'KuCoin Token',
+      'ldo': 'Lido DAO',
+      'leo': 'UNUS SED LEO',
+      'lunc': 'Terra Classic',
+      'mana': 'Decentraland',
+      'mask': 'Mask Network',
+      'mina': 'Mina Protocol',
+      'mkr': 'Maker',
+      'neo': 'NEO',
+      'nexo': 'Nexo',
+      'one': 'Harmony',
+      'op': 'Optimism',
+      'pepe': 'Pepe',
+      'rndr': 'Render Token',
+      'rune': 'THORChain',
+      'sand': 'The Sandbox',
+      'steth': 'Lido Staked ETH',
+      'sui': 'Sui',
+      'theta': 'Theta Network',
+      'wbtc': 'Wrapped Bitcoin',
+      'weth': 'Wrapped Ethereum',
+      'xaut': 'Tether Gold',
+      'xdc': 'XDC Network',
+      'xec': 'eCash',
+      'zil': 'Zilliqa',
+      
+      // Стейблкоины
+      'busd': 'Binance USD',
+      'tusd': 'TrueUSD',
+      'usdp': 'Pax Dollar',
+      'usdd': 'USDD',
+      'gusd': 'Gemini Dollar',
+      'frax': 'Frax',
+      'eurs': 'STASIS EURO',
+      
+      // Мемкоины
+      'floki': 'Floki',
+      'bonk': 'Bonk',
+      'elon': 'Dogelon Mars',
+      'wojak': 'Wojak Coin',
+      
+      // DeFi токены
+      'sushi': 'SushiSwap',
+      'snx': 'Synthetix',
+      'yfi': 'yearn.finance',
+      '1inch': '1inch',
+      'bal': 'Balancer',
+      'perp': 'Perpetual Protocol',
+      
+      // GameFi токены
+      'ape': 'ApeCoin',
+      'ilv': 'Illuvium',
+      'slp': 'Smooth Love Potion',
+      'audio': 'Audius'
+    };
+    
+    // Проверяем, если в нашем списке есть такая валюта
+    // Используем нормализованный symbolStr вместо lowerSymbol
+    const name = cryptoNames[symbolStr];
+    if (name) {
+      return name;
+    }
+      
+    // Если не нашли в списке, возвращаем преобразованный символ в верхний регистр
+    if (symbolStr) {
+      return symbolStr.toUpperCase();
+    }
+    
+    return 'UNKNOWN';
+    } catch (error) {
+      console.error('Ошибка при получении названия криптовалюты:', error);
+      return 'Неизвестная валюта';
+    }
+  }
+
+  /**
+   * Обрабатывает успешный платеж
+   * @param userId ID пользователя
+   * @param amount Сумма платежа
+   * @returns Успешность операции
+   */
+  private static async processSuccessfulPayment(
+    userId: number,
+    amount: number
+  ): Promise<boolean> {
+    try {
+      const user = await storage.getUser(userId);
+      
+      if (!user) {
+        console.error(`Пользователь с ID ${userId} не найден`);
+        return false;
+      }
+      
+      // Обновляем реальный баланс пользователя
+      let realBalance = 0;
+      
+      // Проверяем наличие real_balance и преобразуем его в число
+      if (user.real_balance !== undefined && user.real_balance !== null) {
+        if (typeof user.real_balance === 'string') {
+          realBalance = parseFloat(user.real_balance);
+        } else if (typeof user.real_balance === 'number') {
+          realBalance = user.real_balance;
+        }
+      }
+      
+      const newBalance = realBalance + amount;
+      
+      // Создаем транзакцию в истории операций
+      try {
+        await sqlRaw(
+          `INSERT INTO "transactions" ("user_id", "type", "amount", "description", "status", "created_at", "updated_at") 
+          VALUES ($1, $2, $3, $4, $5, NOW(), NOW())`,
+          [userId, 'deposit', amount, `Пополнение баланса через NOWPayments на сумму $${amount}`, 'completed']
+        );
+      } catch (transactionError) {
+        console.error('Ошибка при создании записи о транзакции:', transactionError);
+        // Продолжаем даже если не удалось создать запись в транзакциях
+      }
+      
+      // Используем обновление баланса через сервис пользователей напрямую
+      await UserService.updateUserRealBalance(userId, newBalance);
+      
+      console.log(`Баланс пользователя ${userId} успешно обновлен: +${amount} USD`);
+      return true;
+    } catch (error) {
+      console.error('Ошибка при обработке успешного платежа:', error);
+      return false;
+    }
+  }
+  
+  /**
+   * Получает список популярных криптовалют с дополнительной информацией
+   * @returns Массив популярных криптовалют
+   */
+  static getPopularCryptocurrencies(): CryptoMinAmount[] {
+    try {
+      const popularCurrencies = [
+        // USDT на разных сетях
+        { currency: 'usdtton', min_amount: 10, name: 'Tether (USDT) TON', time: '1-5 минут' },
+        { currency: 'usdttrc20', min_amount: 10, name: 'Tether (USDT) TRC20', time: '5-15 минут' },
+        { currency: 'usdterc20', min_amount: 10, name: 'Tether (USDT) ERC20', time: '10-30 минут' },
+        { currency: 'usdtbsc', min_amount: 10, name: 'Tether (USDT) BSC', time: '5-10 минут' },
+        { currency: 'usdtsol', min_amount: 10, name: 'Tether (USDT) Solana', time: '2-5 минут' },
+        { currency: 'usdtmatic', min_amount: 10, name: 'Tether (USDT) Polygon', time: '5-10 минут' },
+        
+        // Основные криптовалюты
+        { currency: 'btc', min_amount: 10, name: 'Bitcoin (BTC)', time: '10-60 минут' },
+        { currency: 'eth', min_amount: 10, name: 'Ethereum (ETH)', time: '5-20 минут' },
+        { currency: 'ton', min_amount: 10, name: 'Toncoin (TON)', time: '1-5 минут' },
+        { currency: 'usdc', min_amount: 10, name: 'USD Coin (USDC)', time: '5-15 минут' },
+        { currency: 'bnb', min_amount: 10, name: 'Binance Coin (BNB)', time: '5-15 минут' },
+        { currency: 'sol', min_amount: 10, name: 'Solana (SOL)', time: '2-5 минут' },
+        { currency: 'trx', min_amount: 10, name: 'TRON (TRX)', time: '1-5 минут' },
+        { currency: 'matic', min_amount: 10, name: 'Polygon (MATIC)', time: '5-10 минут' },
+        { currency: 'ltc', min_amount: 10, name: 'Litecoin (LTC)', time: '5-15 минут' },
+        { currency: 'xrp', min_amount: 10, name: 'Ripple (XRP)', time: '3-10 минут' },
+        { currency: 'doge', min_amount: 10, name: 'Dogecoin (DOGE)', time: '5-20 минут' },
+      ];
+      
+      console.log(`Сформирован список из ${popularCurrencies.length} популярных криптовалют`);
+      return popularCurrencies;
+    } catch (error) {
+      console.error('Ошибка при получении популярных криптовалют:', error);
+      // Возвращаем минимальный список в случае ошибки
+      return [
+        { currency: 'btc', min_amount: 10, name: 'Bitcoin (BTC)', time: '10-60 минут' },
+        { currency: 'usdttrc20', min_amount: 10, name: 'Tether (USDT) TRC20', time: '5-15 минут' },
+      ];
+    }
+  }
+
+  /**
+   * Создает запрос на вывод средств
+   * @param withdrawalRequest Данные для вывода средств
+   * @returns Результат создания запроса или null в случае ошибки
+   */
+  static async createWithdrawal(withdrawalRequest: WithdrawalRequest): Promise<WithdrawalResult | null> {
+    // Проверяем достаточность средств на балансе пользователя
+    const user = await storage.getUser(withdrawalRequest.userId);
+    
+    if (!user) {
+      console.error(`Пользователь с ID ${withdrawalRequest.userId} не найден`);
+      throw new Error(`Пользователь с ID ${withdrawalRequest.userId} не найден`);
+    }
+    
+    let realBalance = 0;
+    if (user.real_balance !== undefined && user.real_balance !== null) {
+      if (typeof user.real_balance === 'string') {
+        realBalance = parseFloat(user.real_balance);
+      } else if (typeof user.real_balance === 'number') {
+        realBalance = user.real_balance;
+      }
+    }
+    
+    // Проверка баланса - выбрасываем ошибку если недостаточно средств
+    if (realBalance < withdrawalRequest.amount) {
+      console.error(`Недостаточно средств на балансе пользователя: ${realBalance} < ${withdrawalRequest.amount}`);
+      const errorMessage = `Недостаточно средств на балансе. Ваш баланс: ${realBalance.toFixed(2)} USD`;
+      throw new Error(errorMessage);
+    }
+      
+      // Генерируем уникальный ID для запроса на вывод
+      const withdrawalId = `WITHDRAW-${Date.now()}-${withdrawalRequest.userId}-${Math.floor(Math.random() * 1000)}`;
+      
+      // Подготавливаем валюту - приводим к формату NOWPayments
+      let cryptoCurrency = withdrawalRequest.currency.toLowerCase();
+      
+      // Обработка специальных случаев с подчеркиваниями (usdt_erc20, usdt_trc20, и т.д.)
+      if (cryptoCurrency.includes('_')) {
+        // Удаляем все подчеркивания и объединяем в одно слово
+        cryptoCurrency = cryptoCurrency.replace(/_/g, '');
+        console.log(`Преобразована валюта для вывода: ${withdrawalRequest.currency} -> ${cryptoCurrency}`);
+      }
+      
+      // Создаем запись в базе данных о выводе
+      try {
+        // Создаем запись о транзакции в истории операций
+        await sqlRaw(
+          `INSERT INTO "transactions" ("user_id", "type", "amount", "description", "status", "created_at", "updated_at") 
+          VALUES ($1, $2, $3, $4, $5, NOW(), NOW())
+          RETURNING id`,
+          [withdrawalRequest.userId, 'withdrawal', withdrawalRequest.amount, `Вывод ${withdrawalRequest.amount} USD на ${withdrawalRequest.currency}`, 'pending']
+        );
+        
+        // Списываем средства с баланса пользователя
+        const newBalance = realBalance - withdrawalRequest.amount;
+        await UserService.updateUserRealBalance(withdrawalRequest.userId, newBalance);
+      } catch (error) {
+        console.error('Ошибка при создании записи о выводе средств:', error);
+        return null;
+      }
+      
+      // TODO: Реализация вывода через NOWPayments API будет добавлена позже
+      
+      // Формируем результат
+      const withdrawalResult: WithdrawalResult = {
+        id: withdrawalId,
+        status: 'pending',
+        amount: withdrawalRequest.amount,
+        currency: withdrawalRequest.currency,
+        address: withdrawalRequest.address,
+        createdAt: new Date().toISOString(),
+        estimatedTime: '24-48 часов',
+        networkFee: 0
+      };
+      
+      return withdrawalResult;
+    } catch (error) {
+      console.error('Ошибка при создании запроса на вывод средств:', error);
+      return null;
+    }
+  }
+  
+  /**
+   * Получает статус запроса на вывод средств
+   * @param withdrawalId ID запроса на вывод
+   * @returns Статус запроса или null в случае ошибки
+   */
+  static async getWithdrawalStatus(withdrawalId: string): Promise<string | null> {
+    try {
+      // Пока нет интеграции с API, ищем в базе данных
+      const result = await sqlRaw(
+        `SELECT "status" FROM "transactions" WHERE "id" = $1 AND "type" = 'withdrawal' LIMIT 1`,
+        [withdrawalId]
+      );
+      
+      if (result.rows && result.rows.length > 0) {
+        return result.rows[0].status || 'pending';
+      }
+      
+      return 'pending'; // По умолчанию статус в обработке
+    } catch (error) {
+      console.error('Ошибка при получении статуса вывода:', error);
+      return null;
+    }
+  }
+
+  /**
+   * Получает информацию о сети криптовалюты
+   * @param currency Символ криптовалюты
+   * @returns Название сети или пустая строка
+   */
+  static getCryptoNetworkInfo(currency: string): string {
+    if (!currency) return '';
+    
+    const networkMap: Record<string, string> = {
+      'btc': 'Bitcoin',
+      'eth': 'Ethereum',
+      'usdterc20': 'Ethereum (ERC-20)',
+      'usdttrc20': 'TRON (TRC-20)',
+      'usdtbsc': 'Binance Smart Chain (BEP-20)',
+      'usdtsol': 'Solana',
+      'usdtton': 'TON',
+      'usdtmatic': 'Polygon',
+      'usdtarb': 'Arbitrum',
+      'bnb': 'Binance Chain',
+      'bnbbsc': 'Binance Smart Chain',
+      'ton': 'TON',
+      'sol': 'Solana',
+      'matic': 'Polygon',
+      'arb': 'Arbitrum',
+      'avax': 'Avalanche',
+      'xrp': 'Ripple',
+      'doge': 'Dogecoin',
+      'shib': 'Ethereum (ERC-20)',
+      'ltc': 'Litecoin',
+      'trx': 'TRON',
+      'busd': 'Binance USD (ERC-20)',
+      'dai': 'Ethereum (ERC-20)',
+      'ape': 'Ethereum (ERC-20)',
+    };
+    
+    return networkMap[currency.toLowerCase()] || 'Неизвестная сеть';
+  }
+}

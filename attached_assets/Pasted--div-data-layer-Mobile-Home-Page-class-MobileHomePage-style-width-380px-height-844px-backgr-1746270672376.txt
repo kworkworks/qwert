@@ -1,0 +1,183 @@
+<div data-layer="Mobile-Home-Page" class="MobileHomePage" style="width: 380px; height: 844px; background: var(--Neutral-2, #0C0F10); overflow: hidden; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; display: inline-flex">
+  <div data-layer="Mobile-Header" class="MobileHeader" style="align-self: stretch; padding-top: 12px; padding-bottom: 6px; padding-left: 12px; padding-right: 12px; background: var(--Neutral-2, #0C0F10); justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
+    <div data-layer="Header" class="Header" style="flex: 1 1 0; align-self: stretch; padding-left: 11px; padding-right: 11px; padding-top: 9px; padding-bottom: 9px; overflow: hidden; justify-content: flex-start; align-items: center; gap: 9px; display: flex">
+      <div data-svg-wrapper data-layer="Intersect" class="Intersect">
+        <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9.16623 0H12.2944L10.4042 5.86874C10.2444 6.36466 9.78296 6.70085 9.26196 6.70085H7.00855L9.16623 0Z" fill="white"/>
+        <path d="M9.16623 0H12.2944L10.4042 5.86874C10.2444 6.36466 9.78296 6.70085 9.26196 6.70085H7.00855L9.16623 0Z" fill="url(#paint0_radial_1599_44832)"/>
+        <path d="M9.16623 0H12.2944L10.4042 5.86874C10.2444 6.36466 9.78296 6.70085 9.26196 6.70085H7.00855L9.16623 0Z" fill="url(#paint1_linear_1599_44832)" fill-opacity="0.25" style="mix-blend-mode:overlay"/>
+        <path d="M8.30769 0H7.52609C6.13987 0 4.91128 0.892542 4.4828 2.21088L2.84411 7.25273L2.42735 8.54701H4.68075C5.20176 8.54701 5.66324 8.21081 5.82297 7.71488L8.30769 0Z" fill="white"/>
+        <path d="M8.30769 0H7.52609C6.13987 0 4.91128 0.892542 4.4828 2.21088L2.84411 7.25273L2.42735 8.54701H4.68075C5.20176 8.54701 5.66324 8.21081 5.82297 7.71488L8.30769 0Z" fill="url(#paint2_radial_1599_44832)"/>
+        <path d="M8.30769 0H7.52609C6.13987 0 4.91128 0.892542 4.4828 2.21088L2.84411 7.25273L2.42735 8.54701H4.68075C5.20176 8.54701 5.66324 8.21081 5.82297 7.71488L8.30769 0Z" fill="url(#paint3_linear_1599_44832)" fill-opacity="0.25" style="mix-blend-mode:overlay"/>
+        <path d="M2.15677 9.36752L0.990277 12.9565H0.989184C0.500952 14.4587 1.62068 16 3.2002 16H4.16063C5.20029 16 6.12174 15.3306 6.4431 14.3418L6.5815 13.916C6.74218 13.4217 7.2029 13.087 7.72273 13.087H13.1133C14.8504 13.087 16.389 11.9658 16.9211 10.3122L19.2974 2.9271C19.7629 1.48054 18.684 0 17.1644 0L16.1588 3.12211C15.8394 4.11394 14.9164 4.78632 13.8744 4.78632H11.6148L11.2699 5.8571C10.9505 6.84896 10.0275 7.52137 8.98547 7.52137H6.74729L6.68872 7.70326C6.36927 8.69512 5.4463 9.36752 4.40427 9.36752H2.15677Z" fill="white"/>
+        <path d="M2.15677 9.36752L0.990277 12.9565H0.989184C0.500952 14.4587 1.62068 16 3.2002 16H4.16063C5.20029 16 6.12174 15.3306 6.4431 14.3418L6.5815 13.916C6.74218 13.4217 7.2029 13.087 7.72273 13.087H13.1133C14.8504 13.087 16.389 11.9658 16.9211 10.3122L19.2974 2.9271C19.7629 1.48054 18.684 0 17.1644 0L16.1588 3.12211C15.8394 4.11394 14.9164 4.78632 13.8744 4.78632H11.6148L11.2699 5.8571C10.9505 6.84896 10.0275 7.52137 8.98547 7.52137H6.74729L6.68872 7.70326C6.36927 8.69512 5.4463 9.36752 4.40427 9.36752H2.15677Z" fill="url(#paint4_radial_1599_44832)"/>
+        <path d="M2.15677 9.36752L0.990277 12.9565H0.989184C0.500952 14.4587 1.62068 16 3.2002 16H4.16063C5.20029 16 6.12174 15.3306 6.4431 14.3418L6.5815 13.916C6.74218 13.4217 7.2029 13.087 7.72273 13.087H13.1133C14.8504 13.087 16.389 11.9658 16.9211 10.3122L19.2974 2.9271C19.7629 1.48054 18.684 0 17.1644 0L16.1588 3.12211C15.8394 4.11394 14.9164 4.78632 13.8744 4.78632H11.6148L11.2699 5.8571C10.9505 6.84896 10.0275 7.52137 8.98547 7.52137H6.74729L6.68872 7.70326C6.36927 8.69512 5.4463 9.36752 4.40427 9.36752H2.15677Z" fill="url(#paint5_linear_1599_44832)" fill-opacity="0.25" style="mix-blend-mode:overlay"/>
+        <path d="M16.3024 0L15.2931 3.1337C15.1333 3.62962 14.6719 3.96581 14.1508 3.96581H11.8974L13.1744 0H16.3024Z" fill="white"/>
+        <path d="M16.3024 0L15.2931 3.1337C15.1333 3.62962 14.6719 3.96581 14.1508 3.96581H11.8974L13.1744 0H16.3024Z" fill="url(#paint6_radial_1599_44832)"/>
+        <path d="M16.3024 0L15.2931 3.1337C15.1333 3.62962 14.6719 3.96581 14.1508 3.96581H11.8974L13.1744 0H16.3024Z" fill="url(#paint7_linear_1599_44832)" fill-opacity="0.25" style="mix-blend-mode:overlay"/>
+        <defs>
+        <radialGradient id="paint0_radial_1599_44832" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(15.9891) rotate(123.555) scale(17.2555 19.3264)">
+        <stop stop-color="#36DE9A"/>
+        <stop offset="1" stop-color="#3168D5"/>
+        </radialGradient>
+        <linearGradient id="paint1_linear_1599_44832" x1="17.984" y1="1.96875" x2="10.9376" y2="17.6657" gradientUnits="userSpaceOnUse">
+        <stop stop-color="white"/>
+        <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="paint2_radial_1599_44832" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(15.9891) rotate(123.555) scale(17.2555 19.3264)">
+        <stop stop-color="#36DE9A"/>
+        <stop offset="1" stop-color="#3168D5"/>
+        </radialGradient>
+        <linearGradient id="paint3_linear_1599_44832" x1="17.984" y1="1.96875" x2="10.9376" y2="17.6657" gradientUnits="userSpaceOnUse">
+        <stop stop-color="white"/>
+        <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="paint4_radial_1599_44832" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(15.9891) rotate(123.555) scale(17.2555 19.3264)">
+        <stop stop-color="#36DE9A"/>
+        <stop offset="1" stop-color="#3168D5"/>
+        </radialGradient>
+        <linearGradient id="paint5_linear_1599_44832" x1="17.984" y1="1.96875" x2="10.9376" y2="17.6657" gradientUnits="userSpaceOnUse">
+        <stop stop-color="white"/>
+        <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="paint6_radial_1599_44832" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(15.9891) rotate(123.555) scale(17.2555 19.3264)">
+        <stop stop-color="#36DE9A"/>
+        <stop offset="1" stop-color="#3168D5"/>
+        </radialGradient>
+        <linearGradient id="paint7_linear_1599_44832" x1="17.984" y1="1.96875" x2="10.9376" y2="17.6657" gradientUnits="userSpaceOnUse">
+        <stop stop-color="white"/>
+        <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        </defs>
+        </svg>
+      </div>
+      <div data-layer="Label" class="Label" style="flex: 1 1 0; color: var(--Neutral-136, white); font-size: 15px; font-family: Inter Display; font-weight: 500; line-height: 15px; letter-spacing: 0.32px; word-wrap: break-word">Управление</div>
+    </div>
+    <div data-layer="Burger-Button" data-mode="Default" data-state="Default" class="BurgerButton" style="width: 40px; height: 40px; overflow: hidden; border-radius: 10px; flex-direction: column; justify-content: center; align-items: center; gap: 9px; display: inline-flex">
+      <div data-svg-wrapper data-layer="List" class="List" style="position: relative">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2.5 10H17.5M2.5 15H17.5M2.5 5H17.5" stroke="var(--Neutral-48, #637A80)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div data-layer="Content" class="Content" style="align-self: stretch; flex: 1 1 0; padding-bottom: 6px; padding-left: 6px; padding-right: 6px; overflow: hidden; justify-content: center; align-items: center; gap: 6px; display: inline-flex">
+    <div data-layer="Container" class="Container" style="flex: 1 1 0; align-self: stretch; padding: 8px; background: var(--Neutral-6, #13181A); overflow: hidden; border-radius: 14px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 4px; display: inline-flex">
+      <div data-layer="Cabinet-Content" class="CabinetContent" style="width: 100%; flex: 1 1 0; max-width: 920px; padding: 4px; background: var(--Neutral-6, #13181A); flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
+        <div data-layer="Frame 245" class="Frame245" style="align-self: stretch; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; background: var(--Neutral-6, #13181A); outline: 1px var(--Neutral-6, #13181A) solid; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 18px; display: flex">
+          <div data-layer="Header" class="Header" style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 9px; display: inline-flex">
+            <div data-layer="Label" class="Label" style="flex: 1 1 0; color: var(--Neutral-136, white); font-size: 18px; font-family: Manrope; font-weight: 500; line-height: 26.64px; letter-spacing: 0.04px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Главная</div>
+            <div data-layer="Dropdown" data-flag-icon="false" data-icon="false" data-mode="Default" data-state="Default" class="Dropdown" style="width: 200px; align-self: stretch; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; background: var(--Neutral-2, #0C0F10); overflow: hidden; border-radius: 8px; outline: 1px var(--Neutral-10, #1B2123) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 10px; display: flex">
+              <div data-layer="Value" class="Value" style="flex: 1 1 0; color: var(--Neutral-64, #819FA7); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Сегодня</div>
+              <div data-svg-wrapper data-layer="Arrow Down" class="ArrowDown" style="position: relative">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6L8 10L12 6" stroke="var(--Neutral-36, #4C5E63)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div data-layer="User-Statistic-Container" class="UserStatisticContainer" style="align-self: stretch; background: var(--Neutral-6, #13181A); flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
+            <div data-layer="1" style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
+              <div data-layer="Type" class="Type" style="flex: 1 1 0; padding: 9px; border-radius: 8px; outline: 1px var(--Neutral-20, #2E393C) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 9px; display: flex">
+                <div data-svg-wrapper data-layer="Frame 216" class="Frame216" style="position: relative">
+                  <svg width="2" height="34" viewBox="0 0 2 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="2" height="34" rx="1" fill="var(--Primary-Blue-blue-neutral, #3168D5)"/>
+                  </svg>
+                </div>
+                <div data-layer="Frame 209" class="Frame209" style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                  <div data-layer="Банк" style="align-self: stretch; color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word">Банк</div>
+                  <div data-layer="$1,124,533.00" class="112453300" style="color: var(--Neutral-136, white); font-size: 15px; font-family: Inter Display; font-weight: 500; line-height: 15px; letter-spacing: 0.32px; word-wrap: break-word">$1,124,533.00</div>
+                </div>
+              </div>
+              <div data-layer="Type" class="Type" style="flex: 1 1 0; padding: 9px; border-radius: 8px; outline: 1px var(--Neutral-20, #2E393C) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 9px; display: flex">
+                <div data-svg-wrapper data-layer="Frame 216" class="Frame216" style="position: relative">
+                  <svg width="2" height="34" viewBox="0 0 2 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="2" height="34" rx="1" fill="var(--Primary-Green-green-neutral-25, #68E6B3)"/>
+                  </svg>
+                </div>
+                <div data-layer="Frame 209" class="Frame209" style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                  <div data-layer="Прибыль" style="align-self: stretch; color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word">Прибыль</div>
+                  <div data-layer="$13,844.00" class="1384400" style="color: var(--Neutral-136, white); font-size: 15px; font-family: Inter Display; font-weight: 500; line-height: 15px; letter-spacing: 0.32px; word-wrap: break-word">$13,844.00</div>
+                </div>
+              </div>
+            </div>
+            <div data-layer="2" style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
+              <div data-layer="Type" class="Type" style="flex: 1 1 0; padding: 9px; border-radius: 8px; outline: 1px var(--Neutral-20, #2E393C) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 9px; display: flex">
+                <div data-svg-wrapper data-layer="Frame 216" class="Frame216" style="position: relative">
+                  <svg width="2" height="34" viewBox="0 0 2 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="2" height="34" rx="1" fill="var(--Semantics-Yellow-yellow-neutral-25, #F8D077)"/>
+                  </svg>
+                </div>
+                <div data-layer="Frame 209" class="Frame209" style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                  <div data-layer="Пополнения" style="align-self: stretch; color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word">Пополнения</div>
+                  <div data-layer="$29,458.00" class="2945800" style="color: var(--Neutral-136, white); font-size: 15px; font-family: Inter Display; font-weight: 500; line-height: 15px; letter-spacing: 0.32px; word-wrap: break-word">$29,458.00</div>
+                </div>
+              </div>
+              <div data-layer="Type" class="Type" style="flex: 1 1 0; padding: 9px; border-radius: 8px; outline: 1px var(--Neutral-20, #2E393C) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 9px; display: flex">
+                <div data-svg-wrapper data-layer="Frame 216" class="Frame216" style="position: relative">
+                  <svg width="2" height="34" viewBox="0 0 2 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="2" height="34" rx="1" fill="var(--Semantics-Pink-pink-neutral-25, #F87D9D)"/>
+                  </svg>
+                </div>
+                <div data-layer="Frame 209" class="Frame209" style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                  <div data-layer="Выводы" style="align-self: stretch; color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word">Выводы</div>
+                  <div data-layer="0%" style="color: var(--Neutral-136, white); font-size: 15px; font-family: Inter Display; font-weight: 500; line-height: 15px; letter-spacing: 0.32px; word-wrap: break-word">0%</div>
+                </div>
+              </div>
+            </div>
+            <div data-layer="3" style="align-self: stretch; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
+              <div data-layer="Type" class="Type" style="flex: 1 1 0; padding: 9px; border-radius: 8px; outline: 1px var(--Neutral-20, #2E393C) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 9px; display: flex">
+                <div data-svg-wrapper data-layer="Frame 216" class="Frame216" style="position: relative">
+                  <svg width="2" height="34" viewBox="0 0 2 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="2" height="34" rx="1" fill="var(--Primary-Blue-blue-neutral-25, #658EDF)"/>
+                  </svg>
+                </div>
+                <div data-layer="Frame 209" class="Frame209" style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                  <div data-layer="Онлайн" style="align-self: stretch; color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word">Онлайн</div>
+                  <div data-layer="272" style="color: var(--Neutral-136, white); font-size: 15px; font-family: Inter Display; font-weight: 500; line-height: 15px; letter-spacing: 0.32px; word-wrap: break-word">272</div>
+                </div>
+              </div>
+              <div data-layer="Type" class="Type" style="flex: 1 1 0; padding: 9px; border-radius: 8px; outline: 1px var(--Neutral-20, #2E393C) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 9px; display: flex">
+                <div data-svg-wrapper data-layer="Frame 216" class="Frame216" style="position: relative">
+                  <svg width="2" height="34" viewBox="0 0 2 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="2" height="34" rx="1" fill="var(--Semantics-Purple-purple-neutral-25, #9481F7)"/>
+                  </svg>
+                </div>
+                <div data-layer="Frame 209" class="Frame209" style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+                  <div data-layer="Регистрации" style="align-self: stretch; color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word">Регистрации</div>
+                  <div data-layer="120" style="color: var(--Neutral-136, white); font-size: 15px; font-family: Inter Display; font-weight: 500; line-height: 15px; letter-spacing: 0.32px; word-wrap: break-word">120</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-layer="Home-Page-Content" data-screen="Mobile" class="HomePageContent" style="width: 344px; flex: 1 1 0; padding-bottom: 24px; background: var(--Neutral-6, #13181A); flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 18px; display: flex">
+          <div data-layer="First" class="First" style="align-self: stretch; height: 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 9px; display: flex">
+            <div data-layer="Group-Title" class="GroupTitle" style="align-self: stretch; padding-left: 9px; padding-right: 9px; padding-top: 6px; padding-bottom: 6px; overflow: hidden; border-radius: 6px; justify-content: flex-start; align-items: center; gap: 3px; display: inline-flex">
+              <div data-layer="Label" class="Label" style="color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Прибыль</div>
+            </div>
+            <div data-layer="User-Card" class="UserCard" style="align-self: stretch; flex: 1 1 0; padding: 9px; border-radius: 14px; outline: 1px var(--Neutral-18, #2A3437) solid; outline-offset: -0.50px"></div>
+          </div>
+          <div data-layer="First" class="First" style="align-self: stretch; height: 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 9px; display: flex">
+            <div data-layer="Group-Title" class="GroupTitle" style="align-self: stretch; padding-left: 9px; padding-right: 9px; padding-top: 6px; padding-bottom: 6px; overflow: hidden; border-radius: 6px; justify-content: flex-start; align-items: center; gap: 3px; display: inline-flex">
+              <div data-layer="Label" class="Label" style="color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Пополнения</div>
+            </div>
+            <div data-layer="User-Card" class="UserCard" style="align-self: stretch; flex: 1 1 0; padding: 9px; border-radius: 14px; outline: 1px var(--Neutral-18, #2A3437) solid; outline-offset: -0.50px"></div>
+          </div>
+          <div data-layer="First" class="First" style="align-self: stretch; height: 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 9px; display: flex">
+            <div data-layer="Group-Title" class="GroupTitle" style="align-self: stretch; padding-left: 9px; padding-right: 9px; padding-top: 6px; padding-bottom: 6px; overflow: hidden; border-radius: 6px; justify-content: flex-start; align-items: center; gap: 3px; display: inline-flex">
+              <div data-layer="Label" class="Label" style="width: 73px; color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Онлайн</div>
+            </div>
+            <div data-layer="User-Card" class="UserCard" style="align-self: stretch; flex: 1 1 0; padding: 9px; border-radius: 14px; outline: 1px var(--Neutral-18, #2A3437) solid; outline-offset: -0.50px"></div>
+          </div>
+          <div data-layer="First" class="First" style="align-self: stretch; height: 300px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 9px; display: flex">
+            <div data-layer="Group-Title" class="GroupTitle" style="align-self: stretch; padding-left: 9px; padding-right: 9px; padding-top: 6px; padding-bottom: 6px; overflow: hidden; border-radius: 6px; justify-content: flex-start; align-items: center; gap: 3px; display: inline-flex">
+              <div data-layer="Label" class="Label" style="color: var(--Neutral-72, #90B2BB); font-size: 13px; font-family: Inter Display; font-weight: 500; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Регистрации</div>
+            </div>
+            <div data-layer="User-Card" class="UserCard" style="align-self: stretch; flex: 1 1 0; padding: 9px; border-radius: 14px; outline: 1px var(--Neutral-18, #2A3437) solid; outline-offset: -0.50px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

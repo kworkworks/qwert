@@ -1,0 +1,1206 @@
+import { create } from 'zustand';
+import { Asset, ChartData, ChartTimeframe, TimeFrame, Trade, TradeDirection, User } from '@/lib/types';
+import { getRandomChange } from '@/lib/utils';
+
+
+let ws: WebSocket | null = null;
+try {
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const host = window.location.host;
+  ws = new WebSocket(`${protocol}//${host}/ws`);
+  
+  ws.onopen = () => {
+    console.log('WebSocket соединение установлено');
+  };
+  
+  ws.onerror = (error) => {
+    console.error('Ошибка WebSocket:', error);
+  };
+  
+  ws.onclose = () => {
+    console.log('WebSocket соединение закрыто');
+  };
+  
+  
+  
+  
+  
+  let lastMinuteTimestamp = 0;
+  let currentCandleData = {
+    open: 0,
+    high: 0,
+    low: Number.MAX_VALUE,
+    close: 0
+  };
+  
+  ws.onmessage = (event) => {
+    try {
+      const message = JSON.parse(event.data);
+      
+      if (message.type === 'assetUpdate' && Array.isArray(message.data) && message.data.length > 0) {
+        console.log('Получены данные от WebSocket:', message.data);
+        
+        
+        const currentStore = useTradeStore.getState();
+        if (currentStore && currentStore.selectedAsset) {
+          const updatedAssets = message.data;
+          
+          
+          const updatedSelectedAsset = updatedAssets.find(
+            asset => asset.id === currentStore.selectedAsset?.id
+          );
+          
+          if (updatedSelectedAsset) {
+            
+            const now = new Date();
+            const currentMinute = Math.floor(now.getTime() / (60 * 1000)); 
+            
+            
+            if (currentMinute !== lastMinuteTimestamp) {
+              
+              lastMinuteTimestamp = currentMinute;
+              
+              
+              currentStore.updateChartData();
+              
+              
+              currentCandleData = {
+                open: updatedSelectedAsset.currentPrice,
+                high: updatedSelectedAsset.currentPrice,
+                low: updatedSelectedAsset.currentPrice,
+                close: updatedSelectedAsset.currentPrice
+              };
+            } else {
+              
+              currentCandleData.high = Math.max(currentCandleData.high, updatedSelectedAsset.currentPrice);
+              currentCandleData.low = Math.min(currentCandleData.low, updatedSelectedAsset.currentPrice);
+              currentCandleData.close = updatedSelectedAsset.currentPrice;
+            }
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Ошибка при обработке сообщения WebSocket:', error);
+    }
+  };
+} catch (error) {
+  console.error('Не удалось установить WebSocket соединение:', error);
+}
+
+interface TradeState {
+  assets: Asset[];
+  selectedAsset: Asset | null;
+  currentUser: User | null;
+  activeTimeframe: ChartTimeframe;
+  trades: Trade[];
+  activeTrades: Trade[];
+  tradeHistory: Trade[];
+  chartData: ChartData[];
+  isModalOpen: boolean;
+  pendingOrderDirection: TradeDirection | null;
+  pendingOrderAmount: number;
+  pendingOrderTimeframe: TimeFrame;
+  pendingOrderTargetPrice: number | null;
+  favoriteAssets: string[]; 
+  
+  
+  selectAsset: (asset: Asset) => void;
+  setTimeframe: (timeframe: ChartTimeframe) => void;
+  createTrade: (direction: TradeDirection, amount: number, timeFrame: TimeFrame) => void;
+  createPendingOrder: (direction: TradeDirection, amount: number, timeFrame: TimeFrame, targetPrice: number) => void;
+  createScheduledOrder: (direction: TradeDirection, amount: number, timeFrame: TimeFrame, scheduledTime: Date) => void;
+  toggleModal: () => void;
+  setPendingOrderDirection: (direction: TradeDirection | null) => void;
+  setPendingOrderAmount: (amount: number) => void;
+  setPendingOrderTimeframe: (timeframe: TimeFrame) => void;
+  setPendingOrderTargetPrice: (price: number | null) => void;
+  updateChartData: () => void;
+  updateActiveTrades: () => void;
+  toggleFavoriteAsset: (assetId: string) => void; 
+}
+
+
+const initialAssets: Asset[] = [
+  
+  {
+    id: '1',
+    name: 'Euro/US Dollar OTC',
+    symbol: 'EUR/USD OTC',
+    currentPrice: 1.0873,
+    previousPrice: 1.0861,
+    priceChange: 0.0012,
+    priceChangePercent: 0.11
+  },
+  {
+    id: '2',
+    name: 'British Pound/Japanese Yen OTC',
+    symbol: 'GBP/JPY OTC',
+    currentPrice: 185.721,
+    previousPrice: 185.742,
+    priceChange: -0.021,
+    priceChangePercent: -0.01
+  },
+  {
+    id: '3',
+    name: 'US Dollar/Japanese Yen OTC',
+    symbol: 'USD/JPY OTC',
+    currentPrice: 140.342,
+    previousPrice: 140.298,
+    priceChange: 0.044,
+    priceChangePercent: 0.03
+  },
+  {
+    id: '4',
+    name: 'British Pound/US Dollar OTC',
+    symbol: 'GBP/USD OTC',
+    currentPrice: 1.2745,
+    previousPrice: 1.2721,
+    priceChange: 0.0024,
+    priceChangePercent: 0.19
+  },
+  {
+    id: '5',
+    name: 'Australian Dollar/US Dollar OTC',
+    symbol: 'AUD/USD OTC',
+    currentPrice: 0.6632,
+    previousPrice: 0.6645,
+    priceChange: -0.0013,
+    priceChangePercent: -0.20
+  },
+  {
+    id: '6',
+    name: 'Euro/Japanese Yen OTC',
+    symbol: 'EUR/JPY OTC',
+    currentPrice: 150.57,
+    previousPrice: 150.95,
+    priceChange: -0.38,
+    priceChangePercent: -0.25
+  },
+  {
+    id: '7',
+    name: 'US Dollar/Swiss Franc OTC',
+    symbol: 'USD/CHF OTC',
+    currentPrice: 0.8965,
+    previousPrice: 0.8982,
+    priceChange: -0.0017,
+    priceChangePercent: -0.19
+  },
+  {
+    id: '8',
+    name: 'US Dollar/Canadian Dollar OTC',
+    symbol: 'USD/CAD OTC',
+    currentPrice: 1.3632,
+    previousPrice: 1.3651,
+    priceChange: -0.0019,
+    priceChangePercent: -0.14
+  },
+  {
+    id: '9',
+    name: 'New Zealand Dollar/US Dollar OTC',
+    symbol: 'NZD/USD OTC',
+    currentPrice: 0.6045,
+    previousPrice: 0.6032,
+    priceChange: 0.0013,
+    priceChangePercent: 0.22
+  },
+  {
+    id: '10',
+    name: 'Gold/US Dollar OTC',
+    symbol: 'XAU/USD OTC',
+    currentPrice: 2345.75,
+    previousPrice: 2339.42,
+    priceChange: 6.33,
+    priceChangePercent: 0.27
+  }
+];
+
+const initialUser: User = {
+  id: 1,
+  username: 'trader',
+  balance: 12450.75,
+  totalTrades: 54,
+  successTrades: 37,
+  totalProfit: 3402,
+  winRate: 68
+};
+
+const generateChartData = (count: number, basePrice: number, timeframe: string = '1m'): ChartData[] => {
+  const data: ChartData[] = [];
+  let lastClose = basePrice;
+  
+  const now = Math.floor(Date.now() / 1000);
+  // Используем переданный таймфрейм для определения интервала между свечами
+  let timeStep = 60; // По умолчанию 1 минута
+  
+  switch (timeframe) {
+    case '1m': timeStep = 60; break;      // 1 минута = 60 секунд
+    case '3m': timeStep = 180; break;     // 3 минуты = 180 секунд
+    case '5m': timeStep = 300; break;     // 5 минут = 300 секунд
+    case '10m': timeStep = 600; break;    // 10 минут = 600 секунд
+    case '15m': timeStep = 900; break;    // 15 минут = 900 секунд
+    case '30m': timeStep = 1800; break;   // 30 минут = 1800 секунд
+    case '1h': timeStep = 3600; break;    // 1 час = 3600 секунд
+    case '3h': timeStep = 10800; break;   // 3 часа = 10800 секунд
+    case '6h': timeStep = 21600; break;   // 6 часов = 21600 секунд
+    case '12h': timeStep = 43200; break;  // 12 часов = 43200 секунд
+    case '1d': timeStep = 86400; break;   // 1 день = 86400 секунд
+  }
+  
+  for (let i = 0; i < count * 3; i++) {
+    const time = now - (count * 3 - i) * timeStep;
+    const open = lastClose;
+    
+    
+    let change = Math.random() > 0.5 ? 1 : -1;
+    let volatility = Math.random() * 0.002; 
+    const close = open * (1 + (change * volatility));
+    
+    
+    const wickSize = Math.random() * 0.003; 
+    const high = Math.max(open, close) * (1 + wickSize);
+    const low = Math.min(open, close) * (1 - wickSize);
+    
+    data.push({
+      time,
+      open,
+      high,
+      low,
+      close
+    });
+    
+    lastClose = close;
+  }
+  
+  return data;
+};
+
+
+const initialTrades: Trade[] = [
+  {
+    id: '1',
+    assetId: '1',
+    assetName: 'EUR/USD OTC',
+    direction: 'up',
+    amount: 100,
+    openPrice: 1.0862,
+    closePrice: 1.0871,
+    timeFrame: '1m',
+    expiryTime: new Date(Date.now() - 1000 * 60 * 30), 
+    status: 'win',
+    profit: 87,
+    isPending: false,
+    createdAt: new Date(Date.now() - 1000 * 60 * 32) 
+  },
+  {
+    id: '2',
+    assetId: '2',
+    assetName: 'GBP/JPY OTC',
+    direction: 'down',
+    amount: 250,
+    openPrice: 185.732,
+    closePrice: 185.742,
+    timeFrame: '5m',
+    expiryTime: new Date(Date.now() - 1000 * 60 * 20), 
+    status: 'loss',
+    profit: -250,
+    isPending: false,
+    createdAt: new Date(Date.now() - 1000 * 60 * 25) 
+  },
+  {
+    id: '3',
+    assetId: '3',
+    assetName: 'USD/JPY OTC',
+    direction: 'up',
+    amount: 150,
+    openPrice: 140.342,
+    closePrice: 140.398,
+    timeFrame: '15m',
+    expiryTime: new Date(Date.now() - 1000 * 60 * 10), 
+    status: 'win',
+    profit: 130.5,
+    isPending: false,
+    createdAt: new Date(Date.now() - 1000 * 60 * 25) 
+  }
+];
+
+
+const initialActiveTrades: Trade[] = [
+  {
+    id: '4',
+    assetId: '1',
+    assetName: 'EUR/USD OTC',
+    direction: 'up',
+    amount: 100,
+    openPrice: 1.0873,
+    closePrice: null,
+    timeFrame: '1m',
+    expiryTime: new Date(Date.now() + 1000 * 42), 
+    status: 'active',
+    profit: null,
+    isPending: false,
+    createdAt: new Date(Date.now() - 1000 * 18) 
+  },
+  {
+    id: '5',
+    assetId: '2',
+    assetName: 'GBP/JPY OTC',
+    direction: 'down',
+    amount: 250,
+    openPrice: 185.721,
+    closePrice: null,
+    timeFrame: '5m',
+    expiryTime: new Date(Date.now() + 1000 * 60 * 3 + 1000 * 18), 
+    status: 'active',
+    profit: null,
+    isPending: false,
+    createdAt: new Date(Date.now() - 1000 * 60 * 1 - 1000 * 42) 
+  }
+];
+
+// Загружаем сохраненные данные пользователя и сделок
+const loadUserData = (): {
+  savedUser?: User,
+  savedTrades?: Trade[],
+  savedActiveTrades?: Trade[],
+  savedTradeHistory?: Trade[],
+  savedTimeframe?: string,
+  savedChartData?: {[key: string]: ChartData[]},
+  savedSelectedAssetId?: string
+} => {
+  try {
+    // Загружаем сохраненный таймфрейм
+    const savedTimeframe = localStorage.getItem('activeTimeframe');
+    
+    // Загружаем данные пользователя
+    const savedUserJson = localStorage.getItem('currentUser');
+    const savedUser = savedUserJson ? JSON.parse(savedUserJson) : undefined;
+    
+    // Загружаем все сделки
+    const savedTradesJson = localStorage.getItem('trades');
+    const savedTrades = savedTradesJson ? JSON.parse(savedTradesJson) : undefined;
+    
+    // Загружаем сохраненные данные графиков
+    const savedChartDataJson = localStorage.getItem('chartData');
+    const savedChartData = savedChartDataJson ? JSON.parse(savedChartDataJson) : undefined;
+    
+    // Загружаем ID выбранного актива
+    const savedSelectedAssetId = localStorage.getItem('selectedAssetId');
+    
+    // Подготавливаем дату для корректной десериализации
+    if (savedTrades) {
+      savedTrades.forEach((trade: any) => {
+        if (trade.createdAt) trade.createdAt = new Date(trade.createdAt);
+        if (trade.expiryTime) trade.expiryTime = new Date(trade.expiryTime);
+        if (trade.scheduledTime) trade.scheduledTime = new Date(trade.scheduledTime);
+        if (trade.openTime) trade.openTime = new Date(trade.openTime);
+      });
+    }
+    
+    // Фильтруем активные и завершенные сделки
+    const savedActiveTrades = savedTrades ? 
+      savedTrades.filter((trade: Trade) => trade.status === 'active' && !trade.isPending) : 
+      undefined;
+    
+    const savedTradeHistory = savedTrades ? 
+      savedTrades.filter((trade: Trade) => trade.status === 'win' || trade.status === 'loss') : 
+      undefined;
+    
+    return {
+      savedUser,
+      savedTrades,
+      savedActiveTrades,
+      savedTradeHistory,
+      savedTimeframe: savedTimeframe || undefined,
+      savedChartData,
+      savedSelectedAssetId
+    };
+  } catch (error) {
+    console.error('Ошибка загрузки данных из localStorage:', error);
+    return {};
+  }
+};
+
+// Получаем сохраненные данные
+const { 
+  savedUser, 
+  savedTrades, 
+  savedActiveTrades, 
+  savedTradeHistory,
+  savedTimeframe,
+  savedChartData,
+  savedSelectedAssetId
+} = loadUserData();
+
+export const useTradeStore = create<TradeState>((set, get) => {
+  
+  // Создаем middleware для автосохранения в localStorage
+  const saveToLocalStorage = (state: Partial<TradeState>) => {
+    try {
+      if (state.currentUser) {
+        localStorage.setItem('currentUser', JSON.stringify(state.currentUser));
+      }
+      
+      if (state.trades) {
+        localStorage.setItem('trades', JSON.stringify(state.trades));
+      }
+      
+      if (state.activeTimeframe) {
+        localStorage.setItem('activeTimeframe', state.activeTimeframe);
+      }
+      
+      // Сохраняем данные графика
+      if (state.chartData && state.selectedAsset) {
+        // Получаем существующие данные графиков или создаем новый объект
+        const savedChartDataJson = localStorage.getItem('chartData');
+        const savedChartData = savedChartDataJson ? 
+          JSON.parse(savedChartDataJson) : {};
+          
+        // Создаем ключ в формате "assetId_timeframe"
+        const key = `${state.selectedAsset.id}_${state.activeTimeframe}`;
+        
+        // Сохраняем данные графика для текущего актива и таймфрейма
+        savedChartData[key] = state.chartData;
+        
+        // Сохраняем обновленный объект
+        localStorage.setItem('chartData', JSON.stringify(savedChartData));
+        
+        // Сохраняем ID текущего актива
+        localStorage.setItem('selectedAssetId', state.selectedAsset.id);
+      }
+    } catch (error) {
+      console.error('Ошибка сохранения в localStorage:', error);
+    }
+  };
+  
+  // Найдем выбранный актив
+  const initialSelectedAsset = savedSelectedAssetId ? 
+    initialAssets.find(asset => asset.id === savedSelectedAssetId) || initialAssets[0] : 
+    initialAssets[0];
+    
+  // Определяем таймфрейм
+  const initialTimeframe = savedTimeframe || '15m';
+  
+  // Получаем данные графика из хранилища или генерируем новые, если их нет
+  let initialChartData;
+  if (savedChartData && savedSelectedAssetId) {
+    const chartDataKey = `${savedSelectedAssetId}_${initialTimeframe}`;
+    initialChartData = savedChartData[chartDataKey] || 
+      generateChartData(100, initialSelectedAsset.currentPrice, initialTimeframe);
+  } else {
+    initialChartData = generateChartData(100, initialSelectedAsset.currentPrice, initialTimeframe);
+  }
+  
+  return {
+  assets: initialAssets,
+  selectedAsset: initialSelectedAsset,
+  currentUser: savedUser || initialUser,
+  activeTimeframe: initialTimeframe as ChartTimeframe,
+  trades: savedTrades || [...initialActiveTrades, ...initialTrades],
+  activeTrades: savedActiveTrades || initialActiveTrades,
+  tradeHistory: savedTradeHistory || initialTrades,
+  chartData: initialChartData,
+  isModalOpen: false,
+  pendingOrderDirection: null,
+  pendingOrderAmount: 100,
+  pendingOrderTimeframe: '1m',
+  pendingOrderTargetPrice: null,
+  favoriteAssets: ['1', '2'], 
+  
+  selectAsset: (asset) => {
+    const { activeTimeframe } = get();
+    
+    // Проверяем, есть ли сохраненные данные для этого актива и таймфрейма
+    try {
+      const savedChartDataJson = localStorage.getItem('chartData');
+      if (savedChartDataJson) {
+        const savedChartData = JSON.parse(savedChartDataJson);
+        const chartDataKey = `${asset.id}_${activeTimeframe}`;
+        
+        if (savedChartData && savedChartData[chartDataKey]) {
+          // Если есть сохраненные данные, используем их
+          set({ 
+            selectedAsset: asset,
+            chartData: savedChartData[chartDataKey]
+          });
+          // Сохраняем ID актива
+          localStorage.setItem('selectedAssetId', asset.id);
+          return;
+        }
+      }
+    } catch (error) {
+      console.error('Ошибка при поиске сохраненных данных графика:', error);
+    }
+    
+    // Если нет сохраненных данных, генерируем новые
+    const newChartData = generateChartData(100, asset.currentPrice, activeTimeframe);
+    const stateUpdate = { 
+      selectedAsset: asset,
+      chartData: newChartData
+    };
+    
+    set(stateUpdate);
+    saveToLocalStorage(stateUpdate);
+  },
+  
+  setTimeframe: (timeframe) => {
+    const { selectedAsset } = get();
+    
+    if (!selectedAsset) {
+      set({ activeTimeframe: timeframe });
+      return;
+    }
+    
+    // Проверяем, есть ли сохраненные данные для этого актива и таймфрейма
+    try {
+      const savedChartDataJson = localStorage.getItem('chartData');
+      if (savedChartDataJson) {
+        const savedChartData = JSON.parse(savedChartDataJson);
+        const chartDataKey = `${selectedAsset.id}_${timeframe}`;
+        
+        if (savedChartData && savedChartData[chartDataKey]) {
+          // Если есть сохраненные данные, используем их
+          set({ 
+            activeTimeframe: timeframe,
+            chartData: savedChartData[chartDataKey]
+          });
+          
+          // Сохраняем выбранный таймфрейм в localStorage
+          localStorage.setItem('activeTimeframe', timeframe);
+          return;
+        }
+      }
+    } catch (error) {
+      console.error('Ошибка при поиске сохраненных данных графика:', error);
+    }
+    
+    // Если нет сохраненных данных, генерируем новые
+    const newChartData = generateChartData(100, selectedAsset.currentPrice, timeframe);
+    const stateUpdate = { 
+      activeTimeframe: timeframe,
+      chartData: newChartData
+    };
+    
+    set(stateUpdate);
+    
+    // Сохраняем выбранный таймфрейм и данные графика в localStorage
+    try {
+      localStorage.setItem('activeTimeframe', timeframe);
+      
+      // Получаем существующие данные графиков или создаем новый объект
+      const savedChartDataJson = localStorage.getItem('chartData');
+      const savedChartData = savedChartDataJson ? 
+        JSON.parse(savedChartDataJson) : {};
+        
+      // Создаем ключ в формате "assetId_timeframe"
+      const key = `${selectedAsset.id}_${timeframe}`;
+      
+      // Сохраняем данные графика для текущего актива и таймфрейма
+      savedChartData[key] = newChartData;
+      
+      // Сохраняем обновленный объект
+      localStorage.setItem('chartData', JSON.stringify(savedChartData));
+    } catch (error) {
+      console.error('Ошибка сохранения данных в localStorage:', error);
+    }
+  },
+  
+  createTrade: (direction, amount, timeFrame) => {
+    const { selectedAsset, currentUser, trades, activeTrades, assets } = get();
+    
+    if (!selectedAsset || !currentUser) return;
+    
+    // Принудительно обновляем цены активов перед созданием сделки
+    // чтобы гарантировать использование самой актуальной цены
+    const updatedAssets = assets.map(asset => {
+      if (asset.id === selectedAsset.id) {
+        // Для выбранного актива используем текущую цену с минимальным изменением,
+        // чтобы обеспечить реалистичность
+        const newPrice = getRandomChange(asset.currentPrice, 0.0001); // меньшее изменение для точности
+        return {
+          ...asset,
+          previousPrice: asset.currentPrice,
+          currentPrice: newPrice,
+          priceChange: newPrice - asset.currentPrice,
+          priceChangePercent: ((newPrice - asset.currentPrice) / asset.currentPrice) * 100
+        };
+      }
+      return asset;
+    });
+    
+    // Получаем актуальную цену из обновленного массива
+    const updatedAsset = updatedAssets.find(a => a.id === selectedAsset.id);
+    const currentPrice = updatedAsset ? updatedAsset.currentPrice : selectedAsset.currentPrice;
+    
+    console.log(`Открываем сделку ${direction} по актуальной цене: ${currentPrice}`);
+    
+    // Определяем время истечения сделки
+    let expiryTime = new Date();
+    switch (timeFrame) {
+      case '30s': expiryTime = new Date(Date.now() + 30 * 1000); break;
+      case '1m': expiryTime = new Date(Date.now() + 60 * 1000); break;
+      case '5m': expiryTime = new Date(Date.now() + 5 * 60 * 1000); break;
+      case '15m': expiryTime = new Date(Date.now() + 15 * 60 * 1000); break;
+      case '1h': expiryTime = new Date(Date.now() + 60 * 60 * 1000); break;
+      case '1d': expiryTime = new Date(Date.now() + 24 * 60 * 60 * 1000); break;
+    }
+    
+    // Создаем новую сделку с самой актуальной рыночной ценой
+    const newTrade: Trade = {
+      id: Date.now().toString(),
+      assetId: selectedAsset.id,
+      assetName: selectedAsset.symbol,
+      direction,
+      amount,
+      openPrice: currentPrice, // Фиксируем точную текущую цену
+      closePrice: null,
+      timeFrame,
+      expiryTime,
+      status: 'active',
+      profit: null,
+      isPending: false,
+      openTime: new Date(), // Добавляем точное время открытия для отладки
+      createdAt: new Date()
+    };
+    
+    // Обновляем массив активов в стейте для сохранения точных цен
+    set({ assets: updatedAssets });
+    
+    
+    const stateUpdate = {
+      currentUser: {
+        ...currentUser,
+        balance: currentUser.balance - amount
+      },
+      trades: [newTrade, ...trades],
+      activeTrades: [newTrade, ...activeTrades]
+    };
+    
+    // Обновляем состояние и сохраняем в localStorage
+    set(stateUpdate);
+    saveToLocalStorage(stateUpdate);
+  },
+  
+  createPendingOrder: (direction, amount, timeFrame, targetPrice) => {
+    const { selectedAsset, currentUser, trades } = get();
+    
+    if (!selectedAsset || !currentUser) return;
+    
+    // Для отложенного ордера, цена открытия будет определена только при срабатывании
+    // условия - когда рыночная цена достигает целевой цены
+    console.log(`Создаем отложенный ордер по цене: ${targetPrice}, направление: ${direction}`);
+    
+    let expiryTime = new Date();
+    switch (timeFrame) {
+      case '30s': expiryTime = new Date(Date.now() + 30 * 1000); break;
+      case '1m': expiryTime = new Date(Date.now() + 60 * 1000); break;
+      case '5m': expiryTime = new Date(Date.now() + 5 * 60 * 1000); break;
+      case '15m': expiryTime = new Date(Date.now() + 15 * 60 * 1000); break;
+      case '1h': expiryTime = new Date(Date.now() + 60 * 60 * 1000); break;
+      case '1d': expiryTime = new Date(Date.now() + 24 * 60 * 60 * 1000); break;
+    }
+    
+    // Для ожидающих ордеров не устанавливаем openPrice
+    // Когда ордер активируется, openPrice будет установлен на текущую рыночную цену
+    const newPendingTrade: Trade = {
+      id: Date.now().toString(),
+      assetId: selectedAsset.id,
+      assetName: selectedAsset.symbol,
+      direction,
+      amount,
+      openPrice: null, // Цена открытия будет определена при активации
+      closePrice: null,
+      timeFrame,
+      expiryTime,
+      status: 'pending',
+      profit: null,
+      isPending: true,
+      pendingType: 'price',
+      createdAt: new Date(),
+      targetPrice
+    };
+    
+    
+    const stateUpdate = {
+      trades: [newPendingTrade, ...trades],
+      isModalOpen: false
+    };
+    set(stateUpdate);
+    saveToLocalStorage(stateUpdate);
+  },
+  
+  createScheduledOrder: (direction, amount, timeFrame, scheduledTime) => {
+    const { selectedAsset, currentUser, trades } = get();
+    
+    if (!selectedAsset || !currentUser) return;
+    
+    
+    let expiryTime = new Date(scheduledTime);
+    switch (timeFrame) {
+      case '30s': expiryTime = new Date(expiryTime.getTime() + 30 * 1000); break;
+      case '1m': expiryTime = new Date(expiryTime.getTime() + 60 * 1000); break;
+      case '5m': expiryTime = new Date(expiryTime.getTime() + 5 * 60 * 1000); break;
+      case '15m': expiryTime = new Date(expiryTime.getTime() + 15 * 60 * 1000); break;
+      case '1h': expiryTime = new Date(expiryTime.getTime() + 60 * 60 * 1000); break;
+      case '1d': expiryTime = new Date(expiryTime.getTime() + 24 * 60 * 60 * 1000); break;
+    }
+    
+    // Для отложенных ордеров openPrice будет null, так как фактическая цена открытия
+    // будет определена только в момент активации ордера
+    const newScheduledTrade: Trade = {
+      id: Date.now().toString(),
+      assetId: selectedAsset.id,
+      assetName: selectedAsset.symbol,
+      direction,
+      amount,
+      openPrice: null, // Цена открытия будет определена при активации
+      closePrice: null,
+      timeFrame,
+      expiryTime,
+      status: 'pending',
+      profit: null,
+      isPending: true,
+      pendingType: 'time',
+      scheduledTime,
+      createdAt: new Date()
+    };
+    
+    
+    const stateUpdate = {
+      trades: [newScheduledTrade, ...trades],
+      isModalOpen: false
+    };
+    set(stateUpdate);
+    saveToLocalStorage(stateUpdate);
+  },
+  
+  toggleModal: () => {
+    set((state) => ({ 
+      isModalOpen: !state.isModalOpen,
+      pendingOrderDirection: null,
+      pendingOrderTargetPrice: state.selectedAsset?.currentPrice || null
+    }));
+  },
+  
+  setPendingOrderDirection: (direction) => {
+    set({ pendingOrderDirection: direction });
+  },
+  
+  setPendingOrderAmount: (amount) => {
+    set({ pendingOrderAmount: amount });
+  },
+  
+  setPendingOrderTimeframe: (timeframe) => {
+    set({ pendingOrderTimeframe: timeframe });
+  },
+  
+  setPendingOrderTargetPrice: (price) => {
+    set({ pendingOrderTargetPrice: price });
+  },
+  
+  updateChartData: () => {
+    const { chartData, selectedAsset, activeTimeframe } = get();
+    
+    if (!selectedAsset) return;
+    
+    // Получаем последнюю свечу
+    const lastCandle = chartData[chartData.length - 1];
+    
+    // Определяем интервал времени для таймфрейма
+    let timeStep = 60; // По умолчанию 1 минута (в секундах)
+    
+    switch (activeTimeframe) {
+      case '1m': timeStep = 60; break;      // 1 минута = 60 секунд
+      case '3m': timeStep = 180; break;     // 3 минуты = 180 секунд
+      case '5m': timeStep = 300; break;     // 5 минут = 300 секунд
+      case '10m': timeStep = 600; break;    // 10 минут = 600 секунд
+      // Для 15m (удалено)
+      case '30m': timeStep = 1800; break;   // 30 минут = 1800 секунд
+      case '1h': timeStep = 3600; break;    // 1 час = 3600 секунд
+      case '3h': timeStep = 10800; break;   // 3 часа = 10800 секунд
+      case '6h': timeStep = 21600; break;   // 6 часов = 21600 секунд
+      case '12h': timeStep = 43200; break;  // 12 часов = 43200 секунд
+      case '1d': timeStep = 86400; break;   // 1 день = 86400 секунд
+    }
+    
+    // Текущее время в секундах
+    const now = Math.floor(Date.now() / 1000);
+    
+    // Рассчитываем время новой свечи исходя из таймфрейма
+    // Округляем вниз до ближайшего интервала
+    const candleTime = Math.floor(now / timeStep) * timeStep;
+    
+    // Проверяем, нужно ли создавать новую свечу или обновлять существующую
+    if (lastCandle.time < candleTime) {
+      // Если пришло время новой свечи, создаем новую
+      console.log(`Создана новая свеча для таймфрейма ${activeTimeframe} (${timeStep} сек)`);
+      
+      const open = lastCandle.close;
+      
+      // Генерируем микроскопическое изменение цены для реализма (не более 0.01%)
+      const close = getRandomChange(open, 0.0001);
+      
+      // Высокая и низкая цены также будут очень близко к открытию/закрытию
+      const high = Math.max(open, close) * (1 + Math.random() * 0.0001);
+      const low = Math.min(open, close) * (1 - Math.random() * 0.0001);
+      
+      // Создаем новую свечу и обновляем массив данных
+      // Заменяем самую старую свечу в массиве на новую
+      const newChartData = [...chartData.slice(1), {
+        time: candleTime,
+        open,
+        high,
+        low,
+        close
+      }];
+      
+      // Обновляем данные
+      set({
+        chartData: newChartData,
+        selectedAsset: {
+          ...selectedAsset,
+          previousPrice: selectedAsset.currentPrice,
+          currentPrice: close,
+          priceChange: close - selectedAsset.previousPrice,
+          priceChangePercent: ((close - selectedAsset.previousPrice) / selectedAsset.previousPrice) * 100
+        }
+      });
+      
+      // Сохраняем обновленные данные в localStorage
+      try {
+        const savedChartDataJson = localStorage.getItem('chartData');
+        const savedChartData = savedChartDataJson ? 
+          JSON.parse(savedChartDataJson) : {};
+          
+        const key = `${selectedAsset.id}_${activeTimeframe}`;
+        savedChartData[key] = newChartData;
+        localStorage.setItem('chartData', JSON.stringify(savedChartData));
+      } catch (error) {
+        console.error('Ошибка сохранения данных графика в localStorage:', error);
+      }
+      
+      // Обновляем цены всех активов
+      const allAssets = get().assets.map(asset => {
+        if (asset.id === selectedAsset.id) {
+          return {
+            ...selectedAsset,
+            currentPrice: close,
+            previousPrice: selectedAsset.currentPrice,
+            priceChange: close - selectedAsset.previousPrice,
+            priceChangePercent: ((close - selectedAsset.previousPrice) / selectedAsset.previousPrice) * 100
+          };
+        }
+        
+        // Для остальных активов делаем небольшое изменение цены
+        const newPrice = getRandomChange(asset.currentPrice, 0.0001);
+        return {
+          ...asset,
+          previousPrice: asset.currentPrice,
+          currentPrice: newPrice,
+          priceChange: newPrice - asset.currentPrice,
+          priceChangePercent: ((newPrice - asset.currentPrice) / asset.currentPrice) * 100
+        };
+      });
+      
+      // Обновляем массив активов
+      set({ assets: allAssets });
+    } else {
+      // Если текущая свеча еще активна, обновляем ее данные
+      const open = lastCandle.open;
+      
+      // Генерируем микроскопическое изменение цены для реализма (не более 0.01%)
+      const close = getRandomChange(lastCandle.close, 0.00005);
+      
+      // Обновляем high и low в зависимости от новой цены закрытия
+      const high = Math.max(lastCandle.high, close);
+      const low = Math.min(lastCandle.low, close);
+      
+      // Обновляем только последнюю свечу
+      const updatedLastCandle = {
+        ...lastCandle,
+        high,
+        low,
+        close
+      };
+      
+      // Заменяем последнюю свечу в массиве
+      const updatedChartData = [...chartData.slice(0, -1), updatedLastCandle];
+      
+      // Создаем обновленный выбранный актив
+      const updatedSelectedAsset = {
+        ...selectedAsset,
+        previousPrice: selectedAsset.currentPrice,
+        currentPrice: close,
+        priceChange: close - selectedAsset.previousPrice,
+        priceChangePercent: ((close - selectedAsset.previousPrice) / selectedAsset.previousPrice) * 100
+      };
+      
+      // Обновляем все активы
+      const updatedAllAssets = get().assets.map(asset => {
+        if (asset.id === selectedAsset.id) {
+          return updatedSelectedAsset;
+        }
+        
+        // Для остальных активов делаем небольшое изменение цены
+        const newPrice = getRandomChange(asset.currentPrice, 0.0001);
+        return {
+          ...asset,
+          previousPrice: asset.currentPrice,
+          currentPrice: newPrice,
+          priceChange: newPrice - asset.currentPrice,
+          priceChangePercent: ((newPrice - asset.currentPrice) / asset.currentPrice) * 100
+        };
+      });
+      
+      // Обновляем состояние
+      set({
+        chartData: updatedChartData,
+        selectedAsset: updatedSelectedAsset,
+        assets: updatedAllAssets
+      });
+      
+      // Сохраняем обновленные данные в localStorage
+      try {
+        const savedChartDataJson = localStorage.getItem('chartData');
+        const savedChartData = savedChartDataJson ? 
+          JSON.parse(savedChartDataJson) : {};
+          
+        const key = `${selectedAsset.id}_${activeTimeframe}`;
+        savedChartData[key] = updatedChartData;
+        localStorage.setItem('chartData', JSON.stringify(savedChartData));
+      } catch (error) {
+        console.error('Ошибка сохранения данных графика в localStorage:', error);
+      }
+    }
+  },
+  
+  toggleFavoriteAsset: (assetId: string) => {
+    const favoriteAssets = get().favoriteAssets;
+    
+    
+    if (favoriteAssets.includes(assetId)) {
+      set({ favoriteAssets: favoriteAssets.filter(id => id !== assetId) });
+    } else {
+      set({ favoriteAssets: [...favoriteAssets, assetId] });
+    }
+  },
+  
+  updateActiveTrades: () => {
+    const { activeTrades, trades, tradeHistory, currentUser, assets } = get();
+    const now = new Date();
+    
+    if (!currentUser) return;
+    
+    // Принудительно обновляем цены для каждого актива, чтобы гарантировать точность
+    // при активации отложенных ордеров
+    const updatedAssets = assets.map(asset => {
+      // Используем минимальное изменение цены для реалистичности
+      const newPrice = getRandomChange(asset.currentPrice, 0.0001);
+      return {
+        ...asset,
+        previousPrice: asset.currentPrice,
+        currentPrice: newPrice,
+        priceChange: newPrice - asset.currentPrice,
+        priceChangePercent: ((newPrice - asset.currentPrice) / asset.currentPrice) * 100
+      };
+    });
+    
+    // Используем обновленные активы для всех дальнейших операций
+    set({ assets: updatedAssets });
+    
+    let updatedUser = { ...currentUser };
+    let pendingTrades = trades.filter(trade => trade.isPending);
+    let newActivatedTrades: Trade[] = [];
+    
+    
+    const priceTriggeredTrades = pendingTrades.filter(trade => 
+      trade.isPending && 
+      trade.pendingType === 'price' && 
+      trade.status === 'pending'
+    );
+    
+    for (const trade of priceTriggeredTrades) {
+      const asset = get().assets.find(a => a.id === trade.assetId);
+      if (!asset) continue;
+      
+      
+      if (
+        (trade.direction === 'up' && asset.currentPrice >= (trade.targetPrice || 0)) ||
+        (trade.direction === 'down' && asset.currentPrice <= (trade.targetPrice || 0))
+      ) {
+        
+        let expiryTime = new Date();
+        switch (trade.timeFrame) {
+          case '30s': expiryTime = new Date(Date.now() + 30 * 1000); break;
+          case '1m': expiryTime = new Date(Date.now() + 60 * 1000); break;
+          case '5m': expiryTime = new Date(Date.now() + 5 * 60 * 1000); break;
+          case '15m': expiryTime = new Date(Date.now() + 15 * 60 * 1000); break;
+          case '1h': expiryTime = new Date(Date.now() + 60 * 60 * 1000); break;
+          case '1d': expiryTime = new Date(Date.now() + 24 * 60 * 60 * 1000); break;
+        }
+        
+        
+        const activeTrade: Trade = {
+          ...trade,
+          status: 'active',
+          isPending: false,
+          openPrice: asset.currentPrice,
+          expiryTime
+        };
+        
+        newActivatedTrades.push(activeTrade);
+        
+        
+        updatedUser = {
+          ...updatedUser,
+          balance: updatedUser.balance - trade.amount
+        };
+      }
+    }
+    
+    
+    const timeTriggeredTrades = pendingTrades.filter(trade => 
+      trade.isPending && 
+      trade.pendingType === 'time' && 
+      trade.status === 'pending' && 
+      trade.scheduledTime && 
+      trade.scheduledTime <= now
+    );
+    
+    for (const trade of timeTriggeredTrades) {
+      const asset = get().assets.find(a => a.id === trade.assetId);
+      if (!asset) continue;
+      
+      
+      let expiryTime = new Date();
+      switch (trade.timeFrame) {
+        case '30s': expiryTime = new Date(Date.now() + 30 * 1000); break;
+        case '1m': expiryTime = new Date(Date.now() + 60 * 1000); break;
+        case '5m': expiryTime = new Date(Date.now() + 5 * 60 * 1000); break;
+        case '15m': expiryTime = new Date(Date.now() + 15 * 60 * 1000); break;
+        case '1h': expiryTime = new Date(Date.now() + 60 * 60 * 1000); break;
+        case '1d': expiryTime = new Date(Date.now() + 24 * 60 * 60 * 1000); break;
+      }
+      
+      
+      const activeTrade: Trade = {
+        ...trade,
+        status: 'active',
+        isPending: false,
+        openPrice: asset.currentPrice,
+        expiryTime
+      };
+      
+      newActivatedTrades.push(activeTrade);
+      
+      
+      updatedUser = {
+        ...updatedUser,
+        balance: updatedUser.balance - trade.amount
+      };
+    }
+    
+    
+    const { newActiveTrades, newCompletedTrades } = activeTrades.reduce(
+      (acc, trade) => {
+        if (trade.expiryTime <= now && trade.status === 'active') {
+          
+          const asset = get().assets.find(a => a.id === trade.assetId);
+          if (!asset) return acc;
+          
+          const currentPrice = asset.currentPrice;
+          let profit = 0;
+          let status: 'win' | 'loss' = 'loss';
+          
+          
+          // Если openPrice равен null, сравнение не имеет смысла
+          // Эта ситуация не должна происходить для активных сделок, но добавляем проверку
+          // Обрабатываем случай, если openPrice равен null (что не должно происходить для активных сделок)
+          // Для защиты от ошибок используем значение 0, но также заносим в консоль предупреждение
+          const tradeOpenPrice = trade.openPrice;
+          
+          if (tradeOpenPrice === null) {
+            console.error(`ОШИБКА: Активная сделка ${trade.id} не имеет цены открытия!`);
+            return acc; // Пропускаем эту сделку
+          }
+          
+          if (
+            (trade.direction === 'up' && currentPrice > tradeOpenPrice) ||
+            (trade.direction === 'down' && currentPrice < tradeOpenPrice)
+          ) {
+            
+            profit = trade.amount * 0.87; 
+            status = 'win';
+            
+            
+            updatedUser = {
+              ...updatedUser,
+              balance: updatedUser.balance + trade.amount + profit,
+              successTrades: updatedUser.successTrades + 1,
+              totalTrades: updatedUser.totalTrades + 1,
+              totalProfit: updatedUser.totalProfit + profit,
+              winRate: Math.round((updatedUser.successTrades + 1) / (updatedUser.totalTrades + 1) * 100)
+            };
+          } else {
+            
+            profit = -trade.amount;
+            status = 'loss';
+            
+            
+            updatedUser = {
+              ...updatedUser,
+              totalTrades: updatedUser.totalTrades + 1,
+              totalProfit: updatedUser.totalProfit + profit,
+              winRate: Math.round(updatedUser.successTrades / (updatedUser.totalTrades + 1) * 100)
+            };
+          }
+          
+          
+          const completedTrade: Trade = {
+            ...trade,
+            status,
+            closePrice: currentPrice,
+            profit
+          };
+          
+          acc.newCompletedTrades.push(completedTrade);
+        } else {
+          
+          acc.newActiveTrades.push(trade);
+        }
+        
+        return acc;
+      },
+      { newActiveTrades: [] as Trade[], newCompletedTrades: [] as Trade[] }
+    );
+    
+    
+    const updatedPendingTrades = pendingTrades.filter(trade => 
+      !newActivatedTrades.some(activeTrade => activeTrade.id === trade.id)
+    );
+    
+    
+    const updatedActiveTrades = [...newActiveTrades, ...newActivatedTrades];
+    
+    
+    const allUpdatedTrades = [
+      ...updatedActiveTrades, 
+      ...updatedPendingTrades, 
+      ...tradeHistory, 
+      ...newCompletedTrades
+    ];
+    
+    
+    if (newCompletedTrades.length > 0 || newActivatedTrades.length > 0) {
+      const stateUpdate = {
+        activeTrades: updatedActiveTrades,
+        tradeHistory: [...newCompletedTrades, ...tradeHistory],
+        trades: allUpdatedTrades,
+        currentUser: updatedUser
+      };
+      
+      set(stateUpdate);
+      saveToLocalStorage(stateUpdate);
+    }
+  }
+}
+});

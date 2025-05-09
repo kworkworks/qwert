@@ -1,0 +1,104 @@
+<div data-layer="News" class="News" style="width: 400px; padding: 20px; overflow: hidden; border-radius: 5px; border: 1px #9747FF solid; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: inline-flex">
+  <div data-layer="State=Default, Mode=Default" class="StateDefaultModeDefault" style="align-self: stretch; height: 140px; padding: 18px; background: var(--Neutral-10, #1B2123); overflow: hidden; border-radius: 14px; outline: 1px var(--Neutral-12, #1F2628) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
+    <div data-layer="Information" class="Information" style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+      <div data-layer="Label" class="Label" style="color: var(--Neutral-136, white); font-size: 15px; font-family: Inter Display; font-weight: 500; line-height: 15px; letter-spacing: 0.32px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Ежедневные начисления комиссий</div>
+      <div data-layer="Label" class="Label" style="align-self: stretch; color: var(--Neutral-64, #819FA7); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 16.80px; letter-spacing: 0.30px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Уважаемые партнеры, с 4 февраля мы переходим на ежедневные начисления комиссий за прибыль! Теперь ваша комиссия за каждый день будет начисляться на баланс на следующий день ночью. Что это значит: Больше не нужно ждать понедельника – начисления идут ежедневно. Холдов больше не будет – комиссия за предыдущий день сразу падает на баланс. Все данные по начислениям будут доступны в статистике и разделе “Комиссии”. Также мы обновляем условия вывода средств: Как и раньше один вывод в неделю – без ограничений. Дополнительные выводы в рамках недели менее $1000  будут проводиться с комиссией 3$. Выводы от $1000 – без комиссии, мы берем расходы на себя. Количество доступных выводов зависит от тарифа – эту информацию можно посмотреть в разделе вывода средств. Переводы на торговые счета остаются без изменений – они всегда без комиссии. Начисления теперь стали быстрее и удобнее! Проверьте обновленную систему и планируйте выводы так, как вам удобно!</div>
+      <div data-layer="Frame 256" class="Frame256" style="justify-content: center; align-items: center; gap: 6px; display: inline-flex">
+        <div data-svg-wrapper data-layer="Calendar" class="Calendar" style="position: relative">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g clip-path="url(#clip0_978_42262)">
+          <path d="M4.66667 1.16663V3.49996M9.33333 1.16663V3.49996M1.75 5.83329H12.25M4.66667 8.16663H4.6725M7 8.16663H7.00583M9.33333 8.16663H9.33917M4.66667 10.5H4.6725M7 10.5H7.00583M9.33333 10.5H9.33917M2.91667 2.33329H11.0833C11.7277 2.33329 12.25 2.85563 12.25 3.49996V11.6666C12.25 12.311 11.7277 12.8333 11.0833 12.8333H2.91667C2.27233 12.8333 1.75 12.311 1.75 11.6666V3.49996C1.75 2.85563 2.27233 2.33329 2.91667 2.33329Z" stroke="var(--Neutral-48, #637A80)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <defs>
+          <clipPath id="clip0_978_42262">
+          <rect width="14" height="14" fill="white"/>
+          </clipPath>
+          </defs>
+          </svg>
+        </div>
+        <div data-layer="Label" class="Label" style="color: var(--Neutral-48, #637A80); font-size: 13px; font-family: Inter Display; font-weight: 600; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">01.02.2025 12:40:55</div>
+      </div>
+    </div>
+  </div>
+  <div data-layer="State=Hover, Mode=Default" class="StateHoverModeDefault" style="align-self: stretch; height: 140px; padding: 18px; background: var(--Neutral-14, #222B2D); overflow: hidden; border-radius: 14px; outline: 1px var(--Neutral-16, #262F32) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
+    <div data-layer="Information" class="Information" style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+      <div data-layer="Label" class="Label" style="color: var(--Neutral-136, white); font-size: 15px; font-family: Inter Display; font-weight: 500; line-height: 15px; letter-spacing: 0.32px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Ежедневные начисления комиссий</div>
+      <div data-layer="Label" class="Label" style="align-self: stretch; color: var(--Neutral-64, #819FA7); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 16.80px; letter-spacing: 0.30px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Уважаемые партнеры, с 4 февраля мы переходим на ежедневные начисления комиссий за прибыль! Теперь ваша комиссия за каждый день будет начисляться на баланс на следующий день ночью. Что это значит: Больше не нужно ждать понедельника – начисления идут ежедневно. Холдов больше не будет – комиссия за предыдущий день сразу падает на баланс. Все данные по начислениям будут доступны в статистике и разделе “Комиссии”. Также мы обновляем условия вывода средств: Как и раньше один вывод в неделю – без ограничений. Дополнительные выводы в рамках недели менее $1000  будут проводиться с комиссией 3$. Выводы от $1000 – без комиссии, мы берем расходы на себя. Количество доступных выводов зависит от тарифа – эту информацию можно посмотреть в разделе вывода средств. Переводы на торговые счета остаются без изменений – они всегда без комиссии. Начисления теперь стали быстрее и удобнее! Проверьте обновленную систему и планируйте выводы так, как вам удобно!</div>
+      <div data-layer="Frame 256" class="Frame256" style="justify-content: center; align-items: center; gap: 6px; display: inline-flex">
+        <div data-svg-wrapper data-layer="Calendar" class="Calendar" style="position: relative">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g clip-path="url(#clip0_978_42270)">
+          <path d="M4.66667 1.16663V3.49996M9.33333 1.16663V3.49996M1.75 5.83329H12.25M4.66667 8.16663H4.6725M7 8.16663H7.00583M9.33333 8.16663H9.33917M4.66667 10.5H4.6725M7 10.5H7.00583M9.33333 10.5H9.33917M2.91667 2.33329H11.0833C11.7277 2.33329 12.25 2.85563 12.25 3.49996V11.6666C12.25 12.311 11.7277 12.8333 11.0833 12.8333H2.91667C2.27233 12.8333 1.75 12.311 1.75 11.6666V3.49996C1.75 2.85563 2.27233 2.33329 2.91667 2.33329Z" stroke="var(--Neutral-48, #637A80)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <defs>
+          <clipPath id="clip0_978_42270">
+          <rect width="14" height="14" fill="white"/>
+          </clipPath>
+          </defs>
+          </svg>
+        </div>
+        <div data-layer="Label" class="Label" style="color: var(--Neutral-48, #637A80); font-size: 13px; font-family: Inter Display; font-weight: 600; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">01.02.2025 12:40:55</div>
+      </div>
+    </div>
+    <div data-svg-wrapper data-layer="Arrow Down" class="ArrowDown" style="position: relative">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 7.5L10 12.5L15 7.5" stroke="var(--Neutral-72, #90B2BB)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div data-layer="State=Default, Mode=Active" class="StateDefaultModeActive" style="align-self: stretch; padding: 18px; overflow: hidden; border-radius: 14px; outline: 1px var(--Neutral-20, #2E393C) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
+    <div data-layer="Information" class="Information" style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+      <div data-layer="Label" class="Label" style="color: var(--Neutral-136, white); font-size: 15px; font-family: Inter Display; font-weight: 500; line-height: 15px; letter-spacing: 0.32px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Ежедневные начисления комиссий</div>
+      <div data-layer="Label" class="Label" style="align-self: stretch; color: var(--Neutral-64, #819FA7); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 16.80px; letter-spacing: 0.30px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Уважаемые партнеры, с 4 февраля мы переходим на ежедневные начисления комиссий за прибыль! Теперь ваша комиссия за каждый день будет начисляться на баланс на следующий день ночью. Что это значит: Больше не нужно ждать понедельника – начисления идут ежедневно. Холдов больше не будет – комиссия за предыдущий день сразу падает на баланс. </div>
+      <div data-layer="Frame 256" class="Frame256" style="justify-content: center; align-items: center; gap: 6px; display: inline-flex">
+        <div data-svg-wrapper data-layer="Calendar" class="Calendar" style="position: relative">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g clip-path="url(#clip0_978_42278)">
+          <path d="M4.66667 1.16663V3.49996M9.33333 1.16663V3.49996M1.75 5.83329H12.25M4.66667 8.16663H4.6725M7 8.16663H7.00583M9.33333 8.16663H9.33917M4.66667 10.5H4.6725M7 10.5H7.00583M9.33333 10.5H9.33917M2.91667 2.33329H11.0833C11.7277 2.33329 12.25 2.85563 12.25 3.49996V11.6666C12.25 12.311 11.7277 12.8333 11.0833 12.8333H2.91667C2.27233 12.8333 1.75 12.311 1.75 11.6666V3.49996C1.75 2.85563 2.27233 2.33329 2.91667 2.33329Z" stroke="var(--Neutral-48, #637A80)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <defs>
+          <clipPath id="clip0_978_42278">
+          <rect width="14" height="14" fill="white"/>
+          </clipPath>
+          </defs>
+          </svg>
+        </div>
+        <div data-layer="Label" class="Label" style="color: var(--Neutral-48, #637A80); font-size: 13px; font-family: Inter Display; font-weight: 600; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">01.02.2025 12:40:55</div>
+      </div>
+      <div data-layer="Actions-Area" class="ActionsArea" style="align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 6px; display: inline-flex">
+        <div data-layer="Danger-Action-Button" data-mode="Default" data-state="Default" data-type="Default" class="DangerActionButton" style="flex: 1 1 0; height: 32px; padding-left: 13px; padding-right: 13px; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 9px; display: flex">
+          <div data-layer="Label" class="Label" style="text-align: center; color: var(--Semantics-Red-red-neutral-25, #E37272); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Удалить</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-layer="State=Hover, Mode=Active" class="StateHoverModeActive" style="align-self: stretch; padding: 18px; overflow: hidden; border-radius: 14px; outline: 1px var(--Neutral-32, #445559) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
+    <div data-layer="Information" class="Information" style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: inline-flex">
+      <div data-layer="Label" class="Label" style="color: var(--Neutral-136, white); font-size: 15px; font-family: Inter Display; font-weight: 500; line-height: 15px; letter-spacing: 0.32px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Ежедневные начисления комиссий</div>
+      <div data-layer="Label" class="Label" style="align-self: stretch; color: var(--Neutral-64, #819FA7); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 16.80px; letter-spacing: 0.30px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Уважаемые партнеры, с 4 февраля мы переходим на ежедневные начисления комиссий за прибыль! Теперь ваша комиссия за каждый день будет начисляться на баланс на следующий день ночью. Что это значит: Больше не нужно ждать понедельника – начисления идут ежедневно. Холдов больше не будет – комиссия за предыдущий день сразу падает на баланс.</div>
+      <div data-layer="Frame 256" class="Frame256" style="justify-content: center; align-items: center; gap: 6px; display: inline-flex">
+        <div data-svg-wrapper data-layer="Calendar" class="Calendar" style="position: relative">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g clip-path="url(#clip0_978_42286)">
+          <path d="M4.66667 1.16675V3.50008M9.33333 1.16675V3.50008M1.75 5.83341H12.25M4.66667 8.16675H4.6725M7 8.16675H7.00583M9.33333 8.16675H9.33917M4.66667 10.5001H4.6725M7 10.5001H7.00583M9.33333 10.5001H9.33917M2.91667 2.33341H11.0833C11.7277 2.33341 12.25 2.85575 12.25 3.50008V11.6667C12.25 12.3111 11.7277 12.8334 11.0833 12.8334H2.91667C2.27233 12.8334 1.75 12.3111 1.75 11.6667V3.50008C1.75 2.85575 2.27233 2.33341 2.91667 2.33341Z" stroke="var(--Neutral-48, #637A80)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <defs>
+          <clipPath id="clip0_978_42286">
+          <rect width="14" height="14" fill="white"/>
+          </clipPath>
+          </defs>
+          </svg>
+        </div>
+        <div data-layer="Label" class="Label" style="color: var(--Neutral-48, #637A80); font-size: 13px; font-family: Inter Display; font-weight: 600; line-height: 13px; letter-spacing: 0.28px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">01.02.2025 12:40:55</div>
+      </div>
+      <div data-layer="Danger-Action-Button" data-mode="Default" data-state="Default" data-type="Default" class="DangerActionButton" style="align-self: stretch; height: 32px; padding-left: 13px; padding-right: 13px; overflow: hidden; border-radius: 6px; justify-content: center; align-items: center; gap: 9px; display: inline-flex">
+        <div data-layer="Label" class="Label" style="text-align: center; color: var(--Semantics-Red-red-neutral-25, #E37272); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word; text-shadow: 1px 1px 0px rgba(4, 10, 12, 0.20)">Удалить</div>
+      </div>
+    </div>
+    <div data-svg-wrapper data-layer="Arrow Up" class="ArrowUp" style="position: relative">
+      <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M15 13L10 8L5 13" stroke="var(--Neutral-72, #90B2BB)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<div data-layer="User-Dropdown" class="UserDropdown" style="padding: 20px; overflow: hidden; border-radius: 5px; border: 1px #9747FF solid; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; display: inline-flex">
+  <div data-layer="State=Default, Mode=Default" class="StateDefaultModeDefault" style="width: 240px; height: 36px; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; overflow: hidden; border-radius: 8px; justify-content: flex-start; align-items: center; gap: 10px; display: inline-flex">
+    <div data-svg-wrapper data-layer="User" class="User" style="position: relative">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12.6667 14V12.6667C12.6667 11.9594 12.3857 11.2811 11.8856 10.781C11.3855 10.281 10.7072 10 10 10H6C5.29275 10 4.61447 10.281 4.11438 10.781C3.61428 11.2811 3.33333 11.9594 3.33333 12.6667V14M10.6667 4.66667C10.6667 6.13943 9.47275 7.33333 7.99999 7.33333C6.52724 7.33333 5.33333 6.13943 5.33333 4.66667C5.33333 3.19391 6.52724 2 7.99999 2C9.47275 2 10.6667 3.19391 10.6667 4.66667Z" stroke="var(--Neutral-48, #637A80)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div data-layer="Value" class="Value" style="flex: 1 1 0; color: var(--Neutral-96, #BDEAF5); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Label</div>
+    <div data-svg-wrapper data-layer="Arrow Down" class="ArrowDown" style="position: relative">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 6L8 10L12 6" stroke="var(--Neutral-36, #4C5E63)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div data-layer="State=Hover, Mode=Default" class="StateHoverModeDefault" style="width: 240px; height: 36px; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; background: var(--Neutral-6, #13181A); overflow: hidden; border-radius: 8px; outline: 1px var(--Neutral-24, #354246) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 10px; display: inline-flex">
+    <div data-svg-wrapper data-layer="User" class="User" style="position: relative">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12.6667 14V12.6667C12.6667 11.9594 12.3857 11.2811 11.8856 10.781C11.3855 10.281 10.7072 10 10 10H6C5.29275 10 4.61447 10.281 4.11438 10.781C3.61428 11.2811 3.33333 11.9594 3.33333 12.6667V14M10.6667 4.66667C10.6667 6.13943 9.47275 7.33333 7.99999 7.33333C6.52724 7.33333 5.33333 6.13943 5.33333 4.66667C5.33333 3.19391 6.52724 2 7.99999 2C9.47275 2 10.6667 3.19391 10.6667 4.66667Z" stroke="var(--Neutral-48, #637A80)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div data-layer="Value" class="Value" style="flex: 1 1 0; color: var(--Neutral-96, #BDEAF5); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Label</div>
+    <div data-svg-wrapper data-layer="Arrow Down" class="ArrowDown" style="position: relative">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 6L8 10L12 6" stroke="var(--Neutral-36, #4C5E63)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div data-layer="State=Default, Mode=Active" class="StateDefaultModeActive" style="width: 240px; height: 36px; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; background: var(--Neutral-10, #1B2123); overflow: hidden; border-radius: 8px; outline: 1px var(--Primary-Blue-blue-neutral, #3168D5) solid; outline-offset: -0.50px; justify-content: flex-start; align-items: center; gap: 10px; display: inline-flex">
+    <div data-svg-wrapper data-layer="User" class="User" style="position: relative">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12.6667 14V12.6667C12.6667 11.9594 12.3857 11.2811 11.8856 10.781C11.3855 10.281 10.7072 10 10 10H6C5.29275 10 4.61447 10.281 4.11438 10.781C3.61428 11.2811 3.33333 11.9594 3.33333 12.6667V14M10.6667 4.66667C10.6667 6.13943 9.47275 7.33333 7.99999 7.33333C6.52724 7.33333 5.33333 6.13943 5.33333 4.66667C5.33333 3.19391 6.52724 2 7.99999 2C9.47275 2 10.6667 3.19391 10.6667 4.66667Z" stroke="var(--Neutral-48, #637A80)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div data-layer="Value" class="Value" style="flex: 1 1 0; color: var(--Neutral-96, #BDEAF5); font-size: 14px; font-family: Inter Display; font-weight: 400; line-height: 14px; letter-spacing: 0.30px; word-wrap: break-word">Label</div>
+    <div data-svg-wrapper data-layer="Arrow Up" class="ArrowUp" style="position: relative">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 10L8 6L4 10" stroke="var(--Neutral-36, #4C5E63)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</div>

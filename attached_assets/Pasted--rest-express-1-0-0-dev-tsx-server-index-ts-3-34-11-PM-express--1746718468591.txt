@@ -1,0 +1,127 @@
+
+> rest-express@1.0.0 dev
+> tsx server/index.ts
+
+3:34:11 PM [express] Переменные окружения загружены из .env файла
+3:34:11 PM [express] Инициализация базы данных PostgreSQL...
+Checking if database needs initialization...
+Database already initialized, skipping initialization.
+3:34:11 PM [express] База данных успешно инициализирована
+Запуск всех миграций данных
+Таблица transactions создана или уже существует
+Начинаем миграцию данных из nowpayments_transactions в transactions
+Найдено 0 транзакций в таблице nowpayments_transactions
+Нет данных для миграции в таблице nowpayments_transactions
+Все миграции выполнены успешно
+Инициализированы автоматические процессы для базы данных
+Инициализированы автоматические процессы для базы данных
+Настройка автоматического резервного копирования...
+Настроено автоматическое резервное копирование
+Настройка автоматического сброса ежедневной статистики...
+Следующий сброс статистики запланирован через 506 минут
+Настроен автоматический сброс ежедневной статистики
+Настроено автоматическое обновление цен активов каждые 30 секунд с волатильностью 0.2%
+Настроено автоматическое обновление цен активов
+Результат запроса: Result {
+  command: 'SELECT',
+  rowCount: 0,
+  oid: null,
+  rows: [],
+  fields: [
+    Field {
+      name: 'id',
+      tableID: 32785,
+      columnID: 1,
+      dataTypeID: 23,
+      dataTypeSize: 4,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'name',
+      tableID: 32785,
+      columnID: 2,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'symbol',
+      tableID: 32785,
+      columnID: 3,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'current_price',
+      tableID: 32785,
+      columnID: 4,
+      dataTypeID: 1700,
+      dataTypeSize: -1,
+      dataTypeModifier: 655369,
+      format: 'text'
+    },
+    Field {
+      name: 'is_active',
+      tableID: 32785,
+      columnID: 5,
+      dataTypeID: 16,
+      dataTypeSize: 1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'type',
+      tableID: 32785,
+      columnID: 6,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'category',
+      tableID: 32785,
+      columnID: 7,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'icon_url',
+      tableID: 32785,
+      columnID: 8,
+      dataTypeID: 25,
+      dataTypeSize: -1,
+      dataTypeModifier: -1,
+      format: 'text'
+    },
+    Field {
+      name: 'updated_at',
+      tableID: 32785,
+      columnID: 9,
+      dataTypeID: 1114,
+      dataTypeSize: 8,
+      dataTypeModifier: -1,
+      format: 'text'
+    }
+  ],
+  _parsers: [
+    [Function: parseInteger],
+    [Function: noParse],
+    [Function: noParse],
+    [Function: noParse],
+    [Function: parseBool],
+    [Function: noParse],
+    [Function: noParse],
+    [Function: noParse],
+    [Function (anonymous)]
+  ],
+  _types: { getTypeParser: [Function: getTypeParser] },
+  RowCtor: null,
+  rowAsArray: false
+}
